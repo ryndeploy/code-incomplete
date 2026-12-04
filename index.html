@@ -1,0 +1,1589 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>CODE : THE INCOMPLETE</title>
+<style>
+:root{
+  color-scheme:dark;
+  --olive:#7d7a66; --green:#4a5548; --deep:#141813; --red:#b01818; --hot:#ff2a2a;
+  --yellow:#fdb827; --ink:#0a0a0a; --paper:#e9e6dc;
+  --sheet:url("assets/kain_sheet.webp");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#000;color:var(--paper);font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit}
+.stage{position:relative;width:min(100vw,177.78vh);width:min(100vw,177.78dvh);aspect-ratio:16/9;overflow:hidden;background:
+  radial-gradient(ellipse at 78% 18%, rgba(176,24,24,.35), transparent 45%),
+  linear-gradient(180deg,#1b211b 0%,#232a22 55%,#0e110e 100%);
+  border:1px solid #2c332b;cursor:pointer;user-select:none;container-type:inline-size}
+.stage:fullscreen{border:0}
+
+/* 배경: 항구(컨테이너) / 격리 기지(복도) */
+.bg i{position:absolute;bottom:26%;background:#101410;border-top:2px solid #2a3129}
+.bg i:nth-child(1){left:4%;width:22%;height:30%}
+.bg i:nth-child(2){left:22%;width:16%;height:44%;background:#0d100d}
+.bg i:nth-child(3){right:6%;width:26%;height:36%}
+.bg i:nth-child(4){right:26%;width:10%;height:22%;background:#161b16}
+.bg .floor{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(180deg,#151915,#090b09)}
+.bg .lamp{position:absolute;right:20%;top:9%;width:1.2cqw;height:1.2cqw;border-radius:50%;background:var(--hot);box-shadow:0 0 4cqw 1.5cqw rgba(255,42,42,.5);animation:lamp 2.4s infinite}
+@keyframes lamp{50%{opacity:.25}}
+.stage[data-bg=lab]{background:#0a0707}
+/* 레드 스타 격리동 복도 — 블렌더 렌더(blender/bg_lab.py)를 480×270 도트로 줄인 그림 */
+.stage[data-bg=lab] .bg{position:absolute;inset:0;background:url("assets/bg_lab.png") center/cover no-repeat;image-rendering:pixelated}
+.stage[data-bg=lab] .bg i,.stage[data-bg=lab] .bg .floor,.stage[data-bg=lab] .bg .lamp{display:none}
+.stage[data-bg=lab] .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 22%,rgba(255,30,20,.22),transparent 45%),radial-gradient(ellipse at 70% 30%,rgba(255,30,20,.16),transparent 40%);animation:labPulse 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes labPulse{0%,100%{opacity:.25}50%{opacity:1}}
+.stage[data-bg=hub]{background:radial-gradient(ellipse at 30% 20%, rgba(253,184,39,.22), transparent 50%),linear-gradient(180deg,#1d1f17 0%,#26281d 60%,#0d0e0a 100%)}
+.stage[data-bg=hub] .bg i{background:#14150f;border-top-color:#3a3a28}
+.stage[data-bg=hub] .bg .lamp{left:29%;right:auto;top:10%;background:var(--yellow);box-shadow:0 0 5cqw 2cqw rgba(253,184,39,.35);animation-duration:6s}
+.stage[data-bg=forest]{background:#07090b}
+/* 검은 숲 — 블렌더 렌더(blender/bg_forest.py): 탄 나무, 폭격 구덩이, 추락한 수송기, 블랙박스 신호등 */
+.stage[data-bg=forest] .bg{position:absolute;inset:0;background:url("assets/bg_forest.png") center/cover no-repeat;image-rendering:pixelated}
+.stage[data-bg=forest] .bg i,.stage[data-bg=forest] .bg .floor{display:none}
+.stage[data-bg=forest] .bg .lamp{left:32.4%;right:auto;top:38.6%;width:.7cqw;height:.7cqw;background:#ff3a28;box-shadow:0 0 2.4cqw 1cqw rgba(255,40,30,.45);animation:beacon 1.8s steps(1) infinite}
+@keyframes beacon{0%,55%{opacity:1}56%,100%{opacity:0}}
+.stage[data-bg=forest] .bg::after{content:"";position:absolute;inset:-10% 0 0 -20%;background:linear-gradient(90deg,transparent,rgba(160,175,190,.07) 30%,transparent 60%);animation:fogDrift 26s linear infinite;pointer-events:none}
+@keyframes fogDrift{from{transform:translateX(0)}to{transform:translateX(20%)}}
+.stage[data-bg=deep]{background:radial-gradient(ellipse at 50% 30%,rgba(176,24,24,.25),transparent 50%),linear-gradient(180deg,#0a0f12,#101a1f 60%,#05080a)}
+.stage[data-bg=deep] .bg .floor{height:32%;background:linear-gradient(180deg,rgba(90,14,14,.55),#050708);animation:pulse 3s infinite}
+.stage[data-bg=boss]{background:radial-gradient(ellipse at 50% 60%, rgba(176,24,24,.55), transparent 55%),linear-gradient(180deg,#1a1212 0%,#241616 55%,#0e0606 100%)}
+.stage[data-bg=boss] .bg .floor{background:linear-gradient(180deg,#5a0c0c,#1c0404)}
+.blob{display:none;position:absolute;left:38%;bottom:22%;width:24%;height:38%;border-radius:46% 54% 50% 50%/60% 58% 42% 40%;background:radial-gradient(circle at 45% 40%,#c22 0%,#6a0d0d 45%,#2a0505 80%);box-shadow:0 0 6cqw 1cqw rgba(176,24,24,.5);animation:blob var(--bpm,1.2s) infinite}
+.stage[data-bg=boss] .blob{display:block}
+@keyframes blob{50%{transform:scale(1.08,1.13)}}
+.stage[data-fx=shake] .game,.stage[data-fx=blood] .game{animation:shake .45s}
+@keyframes shake{20%{transform:translate(-.7cqw,.3cqw)}40%{transform:translate(.6cqw,-.4cqw)}60%{transform:translate(-.4cqw,.2cqw)}80%{transform:translate(.3cqw,-.1cqw)}}
+.flashl{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:11}
+.stage[data-fx=flash] .flashl{background:#fff;animation:flash .5s}
+.stage[data-fx=blood] .flashl{background:var(--red);animation:flash .9s}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.lowfx[data-fx] .game,.lowfx .flashl,.lowfx .blob{animation:none!important}
+
+/* 장면 층: data-mode 에 따라 하나만 보인다 */
+.game,.cine,.title{position:absolute;inset:0}
+.stage:not([data-mode=dlg]) .game{display:none}
+.stage:not([data-mode=cine]) .cine{display:none}
+.stage:not([data-mode=title]) .title{display:none}
+.stage[data-mode=title] .mbtn{display:none}
+
+/* HUD 좌상단: 감염도 */
+.hud{position:absolute;left:2.2cqw;top:2cqw;width:21cqw;zoom:.8}
+.hud .lbl{display:flex;justify-content:space-between;font-size:1cqw;letter-spacing:.25em;color:var(--olive)}
+.hud .pct{font-size:2.6cqw;font-weight:800;line-height:1;color:var(--paper);font-variant-numeric:tabular-nums}
+.hud .pct small{font-size:1cqw;color:var(--olive);margin-left:.4cqw;letter-spacing:.1em}
+.ecg{width:100%;height:3.4cqw;display:block;margin:.3cqw 0}
+.ecg path{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:600;animation:beat var(--bpm,1.6s) linear infinite}
+@keyframes beat{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.bar{position:relative;height:.9cqw;background:#0a0c0a;border:1px solid #333b32}
+.bar .zone{position:absolute;top:0;bottom:0;opacity:.35}
+.bar .z1{left:0;width:25%;background:var(--olive)}
+.bar .z2{left:25%;width:25%;background:var(--yellow)}
+.bar .z3{left:50%;width:50%;background:var(--red)}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--red);transition:width .8s}
+.bar .lim{position:absolute;right:0;top:-.4cqw;bottom:-.4cqw;width:2px;background:var(--hot)}
+.ticks{display:flex;justify-content:space-between;font-size:.8cqw;color:#6c7167;margin-top:.25cqw}
+.amps{display:flex;gap:.5cqw;margin-top:.9cqw;align-items:center;font-size:.9cqw;color:var(--olive);letter-spacing:.15em}
+.amp{width:.9cqw;height:2.4cqw;border:1px solid #5a1010;background:linear-gradient(180deg,#3a0c0c 20%,var(--red) 20%);clip-path:polygon(25% 0,75% 0,75% 12%,100% 22%,100% 100%,0 100%,0 22%,25% 12%)}
+.amp.used{background:#151515;border-color:#333}
+.ampbtn{margin-top:.8cqw;background:rgba(8,9,8,.9);border:1px solid #5a1010;border-left:.3cqw solid var(--red);font-size:1.05cqw;padding:.45cqw 1cqw;cursor:pointer;letter-spacing:.08em}
+.ampbtn:hover{border-color:var(--yellow)}
+.ampbtn kbd{font:inherit;font-size:.85cqw;color:var(--yellow);border:1px solid #5b5236;padding:0 .4cqw;margin-left:.5cqw}
+.ampbtn.no{animation:jit .2s 2}
+
+/* 우상단: 위치 · 메뉴 · 저장 알림 */
+.loc{position:absolute;right:6.4cqw;top:2cqw;text-align:right;font-size:1cqw;letter-spacing:.2em;color:var(--olive)}
+.loc b{display:block;font-size:1.5cqw;color:var(--paper);letter-spacing:.1em;margin-top:.2cqw}
+.mbtn{position:absolute;right:2cqw;top:1.8cqw;z-index:12;width:3.2cqw;height:3.2cqw;min-width:26px;min-height:26px;background:rgba(8,9,8,.8);border:1px solid #454d43;font-size:max(1.5cqw,12px);cursor:pointer;line-height:1}
+.mbtn:hover{border-color:var(--yellow)}
+.toast{position:absolute;right:2cqw;top:6.2cqw;z-index:12;font-size:max(.9cqw,10px);color:var(--yellow);letter-spacing:.08em;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* 안내(튜토리얼) */
+.paper{position:absolute;left:50%;top:15%;width:30cqw;transform:translateX(-50%) rotate(-1.6deg);background:linear-gradient(180deg,#e9e1cc,#d8ceb3);color:#2a241a;font-family:"Courier New",Consolas,"Malgun Gothic",monospace;padding:1.6cqw 1.8cqw 1.4cqw;box-shadow:0 1.2cqw 3cqw rgba(0,0,0,.65),inset 0 0 3cqw rgba(120,90,40,.25);display:none;z-index:6;animation:paperIn .5s both}
+.paper.on{display:block}
+@keyframes paperIn{from{opacity:0;transform:translateX(-50%) translateY(1.5cqw) rotate(-4deg)}}
+.paper::before{content:"";position:absolute;left:46%;top:-.8cqw;width:5cqw;height:1.6cqw;background:rgba(220,210,170,.6);transform:rotate(3deg)}
+.paper h4{font-size:max(1.05cqw,10px);letter-spacing:.06em;border-bottom:2px solid #2a241a;padding-bottom:.5cqw;margin-bottom:.2cqw}
+.paper .no{font-size:max(.75cqw,8px);color:#6b5d44;margin-bottom:.8cqw}
+.paper table{width:100%;border-collapse:collapse;font-size:max(.9cqw,9px)}
+.paper td{border-bottom:1px dashed #9b8d6e;padding:.35cqw .2cqw}
+.paper td:first-child{color:#6b5d44;width:44%}
+.paper .note{margin-top:.8cqw;font-size:max(.85cqw,9px);line-height:1.5;white-space:pre-wrap;font-style:italic}
+.paper .stamp{position:absolute;right:1.2cqw;bottom:1.6cqw;border:.25cqw solid #a01515;color:#a01515;font-weight:900;font-size:max(1.4cqw,12px);padding:.2cqw .8cqw;transform:rotate(-14deg);opacity:.82;letter-spacing:.1em}
+.halluc .paper{filter:sepia(.4) hue-rotate(-15deg) contrast(1.15)}
+.hint{position:absolute;left:50%;top:2cqw;transform:translateX(-50%);max-width:44cqw;background:rgba(12,12,8,.94);border:1px solid var(--yellow);border-left:.35cqw solid var(--yellow);padding:.7cqw 1.2cqw;font-size:max(1.05cqw,10px);line-height:1.55;color:#f3e7c4;display:none}
+.hint.on{display:block}
+.hint b{display:block;font-size:.75em;letter-spacing:.3em;color:var(--yellow);margin-bottom:.2cqw}
+.hl{outline:2px solid var(--yellow);outline-offset:.5cqw;animation:hl 1s infinite}
+@keyframes hl{50%{outline-color:transparent}}
+
+/* 초상화: 표정 칸 4개를 시트에서 실측해 같은 크기(160x160)·같은 기준점으로 잘라낸다 */
+.portrait{position:absolute;left:1cqw;top:1cqw;bottom:1cqw;aspect-ratio:1/1;border:2px solid var(--ink);outline:1px solid var(--olive);
+  background-image:var(--sheet);background-size:1000% 707.5%;background-repeat:no-repeat;background-color:#333;
+  border-bottom:.35cqw solid var(--yellow);transition:filter .4s}
+.portrait.f0{background-position:3.3604% 26.9414%}
+.portrait.f1{background-position:16.2694% 26.856%}
+.portrait.f2{background-position:3.4722% 45.679%}
+.portrait.f3{background-position:3.3924% 64.6523%}
+.portrait.dim{filter:brightness(.35) saturate(.4)}
+
+/* 대화창 */
+.dlg{position:absolute;left:9cqw;right:9cqw;bottom:2cqw;height:11.5cqw;background:rgba(8,9,8,.93);border:1px solid #3a4239;border-left:.35cqw solid var(--red);padding:1.9cqw 2cqw 1cqw 12cqw}
+.name{position:absolute;left:11.4cqw;top:-1.25cqw;background:var(--ink);color:#fff;font-weight:800;font-size:1.1cqw;letter-spacing:.08em;padding:.35cqw 2.4cqw .35cqw 1.1cqw;
+  clip-path:polygon(0 0,calc(100% - 1.2cqw) 0,100% 100%,0 100%);border-bottom:2px solid var(--yellow)}
+.name small{font-size:.75cqw;color:var(--yellow);margin-left:.7cqw;letter-spacing:.2em;font-weight:400}
+.text{font-size:1.3cqw;line-height:1.65;white-space:pre-wrap}
+.text.narr{color:#a9ad9f;font-style:italic}
+.next{position:absolute;right:1.2cqw;bottom:.7cqw;font-size:.75cqw;letter-spacing:.3em;color:var(--olive);animation:lamp 1.4s infinite}
+
+/* 선택지 */
+.choices{position:absolute;right:9cqw;bottom:15.5cqw;width:32cqw;display:none;flex-direction:column;gap:.5cqw}
+.choices.on{display:flex}
+.ch{background:rgba(8,9,8,.92);border:1px solid #454d43;border-left:.3cqw solid var(--olive);color:var(--paper);font-size:1.15cqw;text-align:left;padding:.65cqw 1.1cqw;cursor:pointer;display:flex;justify-content:space-between;gap:1cqw;align-items:center}
+.ch:hover{border-left-color:var(--yellow);background:#1b1f1a}
+.ch:disabled{opacity:.4;cursor:not-allowed}
+.ch em{font-style:normal;font-size:.8cqw;color:var(--olive);letter-spacing:.1em;white-space:nowrap}
+.ch.fake{border-left-color:var(--hot);color:var(--hot);animation:jit .25s infinite}
+@keyframes jit{50%{transform:translateX(.25cqw) skewX(-3deg)}}
+
+/* 환각 상태 (65%+) */
+.vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .8s}
+.halluc .vig{box-shadow:inset 0 0 9cqw 2cqw rgba(190,10,10,.55);animation:pulse var(--bpm,1s) infinite}
+@keyframes pulse{50%{opacity:.55}}
+.halluc .text{text-shadow:.12cqw 0 var(--hot),-.12cqw 0 #0ff3}
+.halluc .portrait{filter:contrast(1.2) saturate(1.5) hue-rotate(-8deg)}
+.halluc .pct{color:var(--hot)}
+.halluc .dlg{border-left-color:var(--hot)}
+/* 초상화 없는 장면(튜토리얼) */
+.stage[data-noface] .portrait{display:none}
+.stage[data-noface] .dlg{padding-left:2.4cqw}
+.stage[data-noface] .name{left:1.6cqw}
+.lowfx .vig,.lowfx .ch.fake,.lowfx .lamp,.lowfx .cine[data-fx=alarm]{animation:none}
+.lowfx .text{text-shadow:none}
+
+/* 시네마틱 */
+.cine{background:#000;display:flex;align-items:center;justify-content:center}
+.cine::before,.cine::after{content:"";position:absolute;left:0;right:0;height:11%;background:#000;z-index:2}
+.cine::before{top:0}.cine::after{bottom:0}
+.cfx{position:absolute;inset:0;transition:background 1.2s,opacity 1.2s}
+.cine[data-fx=lamp] .cfx{background:radial-gradient(ellipse at 50% 0%,rgba(190,20,20,.5),transparent 60%);animation:lamp 2.4s infinite}
+.cine[data-fx=alarm] .cfx{background:rgba(190,10,10,.45)}
+.cine[data-fx=alarm]{animation:alarm .7s infinite}
+@keyframes alarm{50%{filter:brightness(.45)}}
+.cine[data-fx=splat] .cfx{background:none}
+.cine[data-fx=white] .cfx{background:#d9d4c8}
+.cine[data-fx=sky] .cfx{background:radial-gradient(ellipse at 70% 45%,rgba(255,60,20,.18),transparent 35%);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.4}to{opacity:1}}
+.scan{position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);animation:scan 6s linear infinite}
+@keyframes scan{to{background-position:0 48px}}
+.cine[data-fx=drop] .cfx{background:#030303}
+.cine[data-fx=drop] .cfx::before{content:"";position:absolute;left:50%;top:-4%;width:1.1cqw;height:1.6cqw;margin-left:-.55cqw;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:var(--hot);animation:drop 2.2s cubic-bezier(.6,0,1,.6) infinite}
+.cine[data-fx=drop] .cfx::after{content:"";position:absolute;left:50%;top:79%;width:2cqw;height:.6cqw;margin:-.3cqw 0 0 -1cqw;border-radius:50%;border:1px solid var(--red);opacity:0;animation:ripple 2.2s infinite}
+@keyframes drop{0%{top:-4%;opacity:1}70%{top:77%;opacity:1}71%,100%{top:77%;opacity:0}}
+@keyframes ripple{0%,69%{opacity:0;transform:scale(.3)}72%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(9,5)}}
+.cine[data-fx=map] .cfx{background:repeating-linear-gradient(0deg,rgba(125,122,102,.13) 0 1px,transparent 1px 3.2cqw),repeating-linear-gradient(90deg,rgba(125,122,102,.13) 0 1px,transparent 1px 3.2cqw),#070907}
+.cine[data-fx=map] .cfx::before,.cine[data-fx=map] .cfx::after{content:"";position:absolute;left:34%;top:42%;width:6cqw;height:6cqw;margin:-3cqw;border-radius:50%;background:radial-gradient(circle,rgba(255,42,42,.95) 0 6%,rgba(176,24,24,.5) 18%,transparent 70%);box-shadow:26cqw -5cqw 0 -1.5cqw rgba(176,24,24,.5),32cqw 11cqw 0 -2cqw rgba(176,24,24,.45),11cqw 13cqw 0 -2.2cqw rgba(176,24,24,.4);animation:spread 7s ease-out both}
+.cine[data-fx=map] .cfx::after{left:58%;top:36%;animation-delay:1.2s;box-shadow:none}
+@keyframes spread{from{transform:scale(.15);opacity:0}15%{opacity:1}to{transform:scale(4.2);opacity:.9}}
+.cine[data-fx=split] .cfx{background:linear-gradient(100deg,#2c3324 0 49.6%,#000 49.6% 50.4%,#4a0c0c 50.4% 100%);animation:split 3s ease-out both}
+@keyframes split{from{filter:brightness(0)}to{filter:brightness(1)}}
+.cine[data-fx=log] .cfx{background:rgba(0,8,2,.45)}
+.cine[data-fx=knock]{animation:knock 1.1s infinite}
+.cine[data-fx=knock] .cfx{background:radial-gradient(ellipse at 50% 50%,rgba(60,10,10,.25),rgba(0,0,0,.7) 75%)}
+@keyframes knock{0%,12%,24%,100%{transform:none}6%{transform:translate(.5cqw,0)}18%{transform:translate(-.5cqw,.2cqw)}}
+.cine[data-fx=break]{animation:shake .5s}
+.cine[data-fx=break] .cfx{background:#fff;animation:flash 1.4s both}
+.cine[data-fx=run] .cfx{background:repeating-linear-gradient(90deg,transparent 0 6cqw,rgba(176,24,24,.16) 6cqw 6.4cqw,transparent 6.4cqw 15cqw,rgba(125,122,102,.14) 15cqw 15.3cqw),rgba(5,5,5,.45);animation:run .5s linear infinite}
+@keyframes run{to{background-position:-30.6cqw 0}}
+.cine[data-fx=inject] .cfx{background:radial-gradient(circle at 50% 50%,rgba(253,184,39,.25),transparent 40%),#050505;animation:pulse 2.4s infinite}
+.cine[data-fx=sky] .cfx::before,.cine[data-fx=sky] .cfx::after{content:"";position:absolute;left:52%;bottom:52%;opacity:.55;width:14cqw;height:30cqw;background:radial-gradient(ellipse at 50% 100%,rgba(20,16,14,.95),rgba(40,30,26,.5) 50%,transparent 72%);transform-origin:50% 100%;animation:smoke 9s ease-in-out infinite alternate}
+.cine[data-fx=sky] .cfx::after{left:74%;width:9cqw;height:22cqw;animation-duration:7s}
+@keyframes smoke{from{transform:skewX(-6deg) scaleY(.9)}to{transform:skewX(9deg) scaleY(1.08)}}
+.cine[data-fx=news] .cfx{background:repeating-linear-gradient(180deg,rgba(255,255,255,.05) 0 2px,transparent 2px 3px),radial-gradient(ellipse at 56% 40%,rgba(150,170,210,.12),transparent 45%);animation:static .12s steps(2) infinite}
+@keyframes static{50%{background-position:0 1px,0 0;filter:brightness(1.15)}}
+.ctext.news{background:#7a0d0d;color:#fff;font-weight:700;padding:.8cqw 2.2cqw;border-left:.5cqw solid var(--yellow);text-align:left;max-width:78cqw}
+.ctext.news::before{content:"속보  ";color:var(--yellow);letter-spacing:.2em}
+.cine[data-fx=check] .cfx{background:radial-gradient(ellipse at 78% 12%,rgba(255,220,150,.16),transparent 45%);animation:lampbuzz 5s steps(1) infinite}
+.cine[data-fx=fire] .cfx{background:radial-gradient(ellipse at 50% 120%,rgba(255,110,20,.55),rgba(176,24,24,.35) 35%,transparent 65%),rgba(40,10,0,.25);animation:fire 1.6s ease-in-out infinite alternate}
+@keyframes fire{to{filter:brightness(1.35) hue-rotate(-6deg)}}
+.cine[data-fx=radio] .cfx{background:radial-gradient(ellipse at 40% 55%,rgba(127,208,138,.08),transparent 40%)}
+.cine[data-fx=radio] .cfx::before{content:"";position:absolute;left:10%;right:10%;top:74%;height:3.4cqw;opacity:.7;background:linear-gradient(90deg,transparent,rgba(127,208,138,.7),transparent);clip-path:polygon(0 50%,8% 30%,14% 70%,22% 20%,30% 80%,38% 40%,46% 60%,54% 10%,62% 90%,70% 35%,78% 65%,86% 45%,100% 50%,86% 55%,78% 70%,70% 40%,62% 95%,54% 15%,46% 65%,38% 45%,30% 85%,22% 25%,14% 75%,8% 35%);animation:wave .3s steps(3) infinite}
+@keyframes wave{50%{transform:scaleY(.4)}}
+.cine[data-fx=surgery] .cfx{background:radial-gradient(ellipse at 46% 50%,rgba(255,250,225,.1),transparent 40%);animation:lampbuzz 4s steps(1) infinite}
+@keyframes lampbuzz{0%,91%,95%,100%{opacity:1}92%,94%{opacity:.2}}
+.cine[data-fx=cable] .cfx{background:#040404}
+.cine[data-fx=cable] .cfx::before{content:"";position:absolute;left:49.4%;top:14%;bottom:14%;width:1.2cqw;background:repeating-linear-gradient(180deg,#b01818 0 1.6cqw,transparent 1.6cqw 3.6cqw);box-shadow:0 0 2cqw rgba(255,42,42,.6);animation:port 1.8s steps(8) both}
+.cine[data-fx=cable] .cfx::after{content:"";position:absolute;left:50%;top:14%;bottom:14%;width:22cqw;background:repeating-linear-gradient(180deg,transparent 0 3.3cqw,#1a1a1a 3.3cqw 3.6cqw);clip-path:polygon(0 0,100% 30%,100% 34%,0 6%,0 30%,100% 70%,100% 74%,0 36%);opacity:.9}
+@keyframes port{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.cine[data-fx=count] .cfx{background:#030303}
+.cine[data-fx=count] .ctext{font-family:Consolas,monospace;font-size:max(3.6cqw,18px);color:var(--paper);letter-spacing:.2em}
+.cine[data-fx=glass] .cfx{background:linear-gradient(115deg,transparent 46%,rgba(220,230,230,.12) 46.2%,transparent 46.6%),linear-gradient(160deg,transparent 30%,rgba(220,230,230,.08) 30.2%,transparent 30.6%),radial-gradient(ellipse at 50% 45%,rgba(176,24,24,.18),transparent 45%)}
+.cine[data-fx=crack] .cfx{background:none}
+.cine[data-fx=hublight] .cfx{background:radial-gradient(circle at 47% 62%,rgba(253,184,39,.22),transparent 24%),transparent;animation:lamp 3s infinite}
+.lowfx .cine,.lowfx .cfx,.lowfx .cfx::before,.lowfx .cfx::after,.lowfx .scan{animation:none!important}
+.ctext{position:relative;z-index:3;max-width:70cqw;text-align:center;font-size:max(1.7cqw,12px);line-height:1.8;white-space:pre-wrap;animation:cin 1s both;text-shadow:0 0 .5cqw #000,0 0 1.2cqw #000}
+@keyframes cin{from{opacity:0;transform:translateY(.6cqw)}}
+.ctext.narr{color:#a9ad9f;font-style:italic}
+.ctext.spk{font-family:Consolas,monospace;color:var(--yellow);letter-spacing:.08em}
+.ctext.vo{font-size:max(2.1cqw,13px);font-weight:700}
+.ctext.cap{color:var(--olive);letter-spacing:.35em;font-size:max(1.2cqw,10px)}
+.ctext.big{font-size:max(5cqw,22px);font-weight:900;letter-spacing:.12em;line-height:1.2}
+.ctext.big::first-line{color:var(--red)}
+.cine[data-fx=log] .ctext{color:#7fd08a;text-align:left}
+.skip{position:absolute;right:2cqw;bottom:2.4cqw;z-index:4;background:none;border:0;color:var(--olive);font-size:max(.95cqw,10px);letter-spacing:.2em;cursor:pointer}
+.skip:hover{color:var(--yellow)}
+
+/* 오프닝 배경 그림 — 블렌더 렌더를 도트로 줄인 것(§30). 효과층(.cfx)은 그 위에 겹친다 */
+.cbg{position:absolute;inset:0;background:center/cover no-repeat;image-rendering:pixelated;opacity:0;transition:opacity 1.4s}
+.cine[data-fx=sky] .cbg,.cine[data-fx=fire] .cbg{background-image:url("assets/op_world.png");opacity:1;animation:kb 26s ease-out both}
+.cine[data-fx=fire] .cbg{filter:saturate(1.3) brightness(1.15)}
+.cine[data-fx=surgery] .cbg{background-image:url("assets/op_surgery.png");opacity:.9;animation:kb 30s ease-out both}
+/* 격리실: 블렌더에서 렌더한 프레임을 세로로 쌓은 그림을 한 장씩 넘긴다 (실험체 움직임 8 · 피 튐 15 · 유리 금 7) */
+.cine[data-fx=knock] .cbg,.cine[data-fx=glass] .cbg,.cine[data-fx=alarm] .cbg{background-image:url("assets/op_cell_idle.png");background-size:100% 800%;background-position:0 0;opacity:.9;animation:cellIdle 2.6s step-end infinite}
+.cine[data-fx=splat] .cbg{background-image:url("assets/op_cell_splat.png");background-size:100% 1500%;background-position:0 0;opacity:.9;animation:cellSplat 5.5s step-end both}
+.cine[data-fx=crack] .cbg{background-image:url("assets/op_cell_crack.png");background-size:100% 700%;background-position:0 0;opacity:.9;animation:cellCrack 3s step-end both,hitShake 1.5s 2}
+@keyframes cellIdle{0%{background-position:0 0.0000%}14%{background-position:0 14.2857%}26%{background-position:0 28.5714%}32%{background-position:0 42.8571%}40%{background-position:0 57.1429%}46%{background-position:0 71.4286%}58%{background-position:0 85.7143%}80%{background-position:0 100.0000%}}
+@keyframes cellSplat{0%{background-position:0 0.0000%}1.2%{background-position:0 7.1429%}2.4%{background-position:0 14.2857%}3.6%{background-position:0 21.4286%}4.8%{background-position:0 28.5714%}9%{background-position:0 35.7143%}18%{background-position:0 42.8571%}27%{background-position:0 50.0000%}36%{background-position:0 57.1429%}45%{background-position:0 64.2857%}54%{background-position:0 71.4286%}63%{background-position:0 78.5714%}72%{background-position:0 85.7143%}81%{background-position:0 92.8571%}90%{background-position:0 100.0000%}}
+@keyframes cellCrack{0%{background-position:0 0.0000%}1.5%{background-position:0 16.6667%}3.5%{background-position:0 33.3333%}5.5%{background-position:0 50.0000%}50%{background-position:0 66.6667%}52%{background-position:0 83.3333%}54%{background-position:0 100.0000%}}
+@keyframes hitShake{0%{transform:translate(.7cqw,-.3cqw)}4%{transform:translate(-.6cqw,.3cqw)}8%{transform:translate(.3cqw,0)}12%,100%{transform:none}}
+/* 그 밖의 오프닝 카드 배경 */
+.cine[data-fx=news] .cbg{background-image:url("assets/op_news.png");opacity:1;animation:kb 30s ease-out both}
+.cine[data-fx=check] .cbg{background-image:url("assets/op_check.png");opacity:1;animation:kb 30s ease-out both}
+.cine[data-fx=radio] .cbg{background-image:url("assets/op_radio.png");opacity:1;animation:kb 30s ease-out both}
+.cine[data-fx=lamp] .cbg{background-image:url("assets/op_b4.png");opacity:1;animation:kb 30s ease-out both}
+.cine[data-fx=log] .cbg{background-image:url("assets/op_log.png");opacity:.8;animation:kb 40s ease-out both}
+.cine[data-fx=hublight] .cbg{background-image:url("assets/op_gate.png");opacity:1;animation:kb 30s ease-out both}
+.cine[data-fx=run] .cbg{background-image:url("assets/bg_lab.png");opacity:.55;animation:runbg .6s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes runbg{from{transform:scale(1.12) translate(-.6%,.4%)}to{transform:scale(1.14) translate(.6%,-.3%)}}
+.lowfx .cbg,.lowfx .tbg,.lowfx .tglow{animation:none!important}
+.lowfx .ash{display:none}
+
+/* 타이틀 */
+.tbg{position:absolute;inset:0;background:url("assets/op_world.png") center/cover no-repeat;image-rendering:pixelated;animation:tdrift 46s ease-in-out infinite alternate}
+.tbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 38%,transparent 70%),linear-gradient(0deg,rgba(0,0,0,.7),transparent 35%)}
+@keyframes tdrift{from{transform:scale(1.04) translate(1%,0)}to{transform:scale(1.12) translate(-2%,-1%)}}
+.tglow{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 44%,rgba(255,70,25,.28),transparent 26%);mix-blend-mode:screen;animation:glow 4.5s ease-in-out infinite alternate;pointer-events:none}
+.ash{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.title{background:radial-gradient(ellipse at 70% 30%,rgba(176,24,24,.28),transparent 50%),linear-gradient(180deg,#0c0e0c,#050605);cursor:default}
+.tscar{position:absolute;left:0;right:0;top:37%;height:.22cqw;background:linear-gradient(90deg,transparent,var(--red) 18%,var(--hot) 50%,var(--red) 82%,transparent);box-shadow:0 0 2cqw rgba(255,42,42,.5);animation:lamp 3.2s infinite}
+.tlogo{position:absolute;left:7cqw;top:17%;font-weight:900;font-size:7.2cqw;line-height:1;letter-spacing:.04em}
+.tlogo small{display:block;font-size:2.2cqw;letter-spacing:.5em;color:var(--red);margin-bottom:.8cqw}
+.tlogo span{display:block;font-size:1.5cqw;font-weight:400;letter-spacing:.6em;color:var(--olive);margin-top:3.4cqw}
+.tecg{position:absolute;right:0;bottom:0;width:62%;height:26%;opacity:.5}
+.tecg path{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:600;animation:beat 5s linear infinite}
+.tmenu{position:absolute;left:7cqw;bottom:11%;display:flex;flex-direction:column;gap:.5cqw;width:max(24cqw,150px)}
+.tfoot{position:absolute;right:2.4cqw;bottom:2cqw;font-size:max(.85cqw,9px);color:#5d6158;letter-spacing:.12em}
+
+/* 메뉴 공통 */
+.mb{background:rgba(8,9,8,.9);border:1px solid #3a4239;border-left:.3cqw solid var(--olive);font-size:max(1.3cqw,11px);padding:.6cqw 1.2cqw;text-align:left;cursor:pointer;letter-spacing:.1em}
+.mb:hover,.mb:focus-visible{border-left-color:var(--yellow);background:#1b1f1a;outline:0}
+.mb:disabled{opacity:.35;cursor:default}
+.mb.pri{border-left-color:var(--red)}
+.mb.sm{font-size:max(1cqw,10px);padding:.4cqw .8cqw}
+.ov{position:absolute;inset:0;z-index:20;background:rgba(4,5,4,.9);display:none;align-items:center;justify-content:center;cursor:default}
+.ov.on{display:flex}
+.box{width:min(62cqw,94%);max-height:92%;overflow:auto;background:#0b0d0b;border:1px solid #3a4239;border-top:.35cqw solid var(--red);padding:2cqw 2.4cqw;font-size:max(1.15cqw,10px);line-height:1.6}
+.box.narrow{width:min(34cqw,94%)}
+.box h2{font-size:max(1.5cqw,12px);letter-spacing:.3em;color:var(--yellow);margin-bottom:1.2cqw;font-weight:800}
+.box p{color:#a9ad9f;margin-bottom:1cqw}
+.col{display:flex;flex-direction:column;gap:.5cqw}
+.row{display:flex;gap:.6cqw;align-items:center;flex-wrap:wrap;margin-top:.8cqw}
+.msg{color:var(--yellow);margin-top:.6cqw}.msg:empty{display:none}
+.slot{display:flex;gap:.5cqw;align-items:stretch;margin-bottom:.5cqw}
+.slot .mb:first-child{flex:1;display:grid;grid-template-columns:auto 1fr;gap:0 1.2cqw}
+.slot b{grid-row:span 3;align-self:center;color:var(--yellow);letter-spacing:.15em}
+.slot span{color:#c9c6ba}.slot span+span{color:#8a8f82;font-size:.88em}.slot i{color:#8a8f82;font-size:.88em}
+.slot.cur .mb:first-child{border-left-color:var(--red)}
+.set{display:grid;grid-template-columns:max(11cqw,80px) 1fr max(4cqw,34px);gap:.7cqw 1.2cqw;align-items:center}
+.set input[type=range]{width:100%;accent-color:var(--red)}
+.set output{color:var(--yellow);font-variant-numeric:tabular-nums;text-align:right}
+.seg{display:flex;gap:.4cqw;grid-column:2/4;flex-wrap:wrap}
+.seg .mb.on{border-color:var(--yellow);color:var(--yellow)}
+.box textarea{width:100%;height:9cqw;min-height:70px;background:#060706;color:#c9c6ba;border:1px solid #3a4239;font:max(.9cqw,10px)/1.4 Consolas,monospace;padding:.6cqw;resize:none;user-select:text}
+.logl{margin-bottom:.7cqw}.logl b{color:var(--yellow);margin-right:.8cqw;font-weight:700}.logl.n{color:#8a8f82;font-style:italic}
+
+</style>
+<div class="stage" id="stage" data-mode="title">
+  <div class="bg"><i></i><i></i><i></i><i></i><div class="floor"></div><div class="blob"></div><div class="lamp"></div></div>
+
+  <!-- 대화 장면 -->
+  <div class="game">
+    <div class="hud" id="hud">
+      <div class="lbl"><span>INFECTION · 감염도</span><span id="zone">안정</span></div>
+      <div class="pct"><span id="pct">48</span>%<small>K-17</small></div>
+      <svg class="ecg" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 20H40L48 20 54 6 60 34 66 20H110L118 20 124 4 130 36 136 20H180L188 20 194 6 200 34 206 20H250L258 20 264 4 270 36 276 20H300"/></svg>
+      <div class="bar"><div class="zone z1"></div><div class="zone z2"></div><div class="zone z3"></div><div class="fill" id="fill"></div><div class="lim"></div></div>
+      <div class="ticks"><span>45</span><span>55</span><span>65</span><span>75</span><span>85 한계</span></div>
+      <div class="amps" id="amps"></div>
+      <button class="ampbtn" id="ampBtn">억제제 주사<kbd>Q</kbd></button>
+    </div>
+    <div class="loc"><span id="act">ACT 1</span><b id="place"></b></div>
+    <div class="hint" id="hint"></div>
+    <div class="paper" id="paper"></div>
+    <div class="choices" id="choices"></div>
+    <div class="dlg">
+      <div class="portrait f1" id="portrait"></div>
+      <div class="name" id="name"></div>
+      <div class="text" id="text"></div>
+      <div class="next" id="next">▼ CLICK</div>
+    </div>
+    <div class="vig"></div>
+  </div>
+
+  <!-- 시네마틱 -->
+  <div class="cine" id="cine">
+    <div class="cbg"></div><div class="cfx"></div><div class="scan"></div>
+    <div class="ctext" id="ctext"></div>
+    <button class="skip" id="skip">건너뛰기 ▶▶</button>
+  </div>
+
+  <!-- 타이틀 -->
+  <div class="title" id="title">
+    <div class="tbg"></div><div class="tglow"></div><canvas class="ash" id="ash" width="480" height="270"></canvas>
+    <svg class="tecg" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 20H40L48 20 54 6 60 34 66 20H110L118 20 124 4 130 36 136 20H180L188 20 194 6 200 34 206 20H250L258 20 264 4 270 36 276 20H300"/></svg>
+    <div class="tscar"></div>
+    <div class="tlogo"><small>CODE :</small>THE INCOMPLETE</div>
+    <div class="tmenu" id="tmenu"></div>
+    <div class="tfoot">신체 변형과 유혈 묘사가 포함되어 있습니다</div>
+  </div>
+
+  <button class="mbtn" id="mbtn" aria-label="메뉴">☰</button>
+  <div class="flashl"></div>
+  <div class="toast" id="toast"></div>
+  <div class="ov" id="ov"></div>
+</div>
+
+
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const KAIN='카인 렌더', K='K-17';
+
+/* ───────── 장면 데이터 ───────── */
+const HANNA='한나 보스', LEO='레오 카르', ECHO='에코', RS='붉은 별', REN='렌';
+const SCENES=[
+ /* ═════ 오프닝 전반 ═════ */
+ {id:'op1',type:'cine',act:'OPENING',loc:'되다 만 것',amb:'lab',cards:[
+   {k:'cap',t:'사태 이전',fx:''},
+   {k:'narr',t:'피 한 방울이면 충분했다.',fx:'drop'},
+   {k:'news',t:'북부 항만서 원인 불명 집단 출혈… 사망 14명',fx:'news'},
+   {k:'news',t:'보건당국 "혈액으로만 감염… 외출 자제하고 집에 계십시오"',fx:'news'},
+   {k:'narr',t:'감염은 느렸다.\n먼저 무너진 건 사람이었다.',fx:'map'},
+   {k:'spk',t:'"혈액 검사 양성자는 현장 처리한다.\n제2조, 지금부터 시행."',fx:'map'},
+   {k:'narr',t:'검문소마다 줄이 섰다.\n손가락 끝을 찔러서 피 한 방울.',fx:'check'},
+   {k:'spk',t:'"음성. 다음.  …양성. 옆으로 빠져요."\n"잠깐만요, 우리 애는, 우리 애는 아까—"',fx:'check'},
+   {k:'narr',t:'옆으로 빠진 사람들이 어디로 갔는지는\n다들 알고 있었다.',fx:'fire',s:'shot'},
+   {k:'narr',t:'총성은 감염보다 빨리 번졌다.\n피 때문이 아니라, 피를 무서워한 사람들 때문에 도시가 탔다.',fx:'fire'},
+   {k:'spk',t:'"여기 23번 주파수예요…\n엄마, 아빠, 듣고 있으면 대답 좀 해…\n누구라도 좋으니까…"',fx:'radio'},
+   {k:'narr',t:'군도 둘로 갈라졌다.',fx:'split'},
+   {k:'narr',t:'노르드 방위군은 사람을 지키러 북으로 갔고,\n레드 스타는 해답을 찾으러 지하로 내려갔다.',fx:'split'},
+   {k:'cap',t:'레드 스타 격리 기지 · 지하 4층',fx:'lamp'},
+   {k:'narr',t:'수술대. 손목이 묶여 있다.\n등에 차가운 게 닿는다.',fx:'surgery'},
+   {k:'narr',t:'척추를 따라 뭔가가 하나씩 박힌다.\n셀 수 있을 만큼 천천히.',fx:'cable',s:'implant'},
+   {k:'spk',t:'"신경 억제 케이블 연결됐습니다. 혈액 투입할게요."',fx:'surgery'},
+   {k:'spk',t:'"바이탈 계속 보고. 이번 건 좀 버티나 보자."',fx:'surgery'},
+   {k:'narr',t:'팔로 피가 들어온다. 내 것이 아닌 피가.\n처음엔 차갑다가, 금방 뜨거워진다.',fx:'cable',s:'wet'},
+   {k:'spk',t:'> K-01 ... 변이. 처분.\n> K-04 ... 변이. 처분.\n> K-09 ... 변이. 처분.\n> K-16 ... 사망.',fx:'log'},
+   {k:'spk',t:'> K-17 ... 감염 억제 실패.\n> 그러나 완전 변이 없음.\n> 처분 보류.',fx:'log'},
+   {k:'spk',t:'"보류해. 해답은 늘 실패작 속에 있다."',fx:'lamp'},
+   {k:'narr',t:'스피커로만 듣던 목소리였다.\n얼굴은 한 번도 못 봤다.',fx:'lamp'},
+   {k:'cap',t:'격리 412일째',fx:'count'},
+   {k:'narr',t:'실험체들이 문을 두드렸다. 안에서.',fx:'knock',s:'knock'},
+   {k:'vo',t:'그게 구조 요청인지 식사 요청인지,\n나는 더 구분할 수 없었다.',fx:'knock',s:'knock'},
+   {k:'narr',t:'유리에 얼굴이 비친다.\n눈 밑으로 붉은 줄이 그어져 있다.',fx:'glass',s:'gtap'},
+   {k:'vo',t:'언제 생긴 건지 모르겠다.',fx:'glass'},
+   {k:'narr',t:'비상벨이 울린다.',fx:'alarm',s:'alarm'},
+   {k:'spk',t:'"C동 봉쇄 실패! 전원 대피!\n실험체는 그냥 둬, 그냥—"',fx:'alarm'},
+   {k:'narr',t:'복도 끝에서 비명이 들리다가 뚝 끊긴다.',fx:'alarm',s:'alarm'},
+   {k:'narr',t:'유리에 피가 튄다.',fx:'splat',s:'gsplat'},
+   {k:'narr',t:'유리에 손을 댄다.\n아직은 사람 손이다.',fx:'splat',s:'squeak'},
+   {k:'narr',t:'쾅. 금이 간다.\n쾅. 한 줄 더.',fx:'crack',s:'crack'},
+   {k:'narr',t:'마지막 힘으로, 격리문을 부순다.',fx:'break',s:'shatter'}
+ ]},
+ /* ═════ 프롤로그: 카인 혼자의 탈출 (튜토리얼) ═════ */
+ {id:'pro',type:'dlg',act:'PROLOGUE',loc:'레드 스타 · 격리실 C동',bg:'lab',amb:'lab',noface:1,init:{inf:52,amp:0},nodes:[
+   {who:'',t:'깨진 유리 사이로 기어 나온다. 맨발에 유리 조각이 박힌다.',s:'crunch',hint:'화면을 클릭하거나 Space 키를 누르면 다음으로 넘어갑니다.'},
+   {who:KAIN,tag:K,t:'(아파야 하는데… 생각보다 안 아프다.)'},
+   {who:'',t:'일어서려는데 등이 뒤로 당겨지는 느낌이 들었다.'},{who:'',t:'척추에 박힌 붉은 케이블 다발이 바닥에 질질 끌려가는 소리.',s:'drag'},{who:KAIN,tag:K,t:'(이게 대체 뭐지…?)'},
+   {choices:[
+     {l:'케이블을 잡아 뜯는다',h:'',d:{},next:[
+       {who:'',t:'케이블을 움켜쥐었다. 그런데 힘을 주려는 순간, 손이 움직이지 않았다.',s:'rip'},
+       {who:'',t:'등줄기를 따라 오싹한 기운이 엄습했다.'},{who:'',t:'난 직감적으로 느꼈다.\n이걸 뽑으면, 죽을 수도 있다는 것을.'},
+       {who:KAIN,tag:K,t:'(이게… 내 몸이라는 거잖아…)'}]},
+     {l:'어깨에 감아 올린다',h:'',d:{},next:[
+       {who:'',t:'케이블을 어깨에 둘둘 감는다. 무겁다. 남의 것 같지 않게 무겁다.',s:'cable'}]}
+   ]},
+   {who:'',t:'복도. 경고등이 돌아간다. 등 뒤의 격리실에서 누군가 유리를 긁는다.'},
+   {who:'',t:'옆 칸 유리 너머에 사람이 서 있다. 아니, 사람이었던 게. 카인을 보고 입을 벌린다.',fx:'shake'},
+   {who:KAIN,tag:K,t:'…미안. 못 열어 줘.'},
+   {who:'',t:'벽에 붙은 기록지가 어깨에 걸려 떨어진다. 주워 든다.',doc:{h:'레드 스타 격리 기지 · 실험체 관리 기록',no:'C동-17',rows:[['개체 번호','K-17'],['혈액 투입','412일 경과'],['감염 억제','실패'],['변이 진행','없음 (정체)'],['신경 억제 케이블','정상 작동']],note:'완전 변이 없음. 원인 불명.\n사령관 지시로 처분 보류.',stamp:'처분 보류'}},
+   {who:KAIN,tag:K,t:'…누구 번호지.'},
+   {who:'',t:'경비실. 문이 열려 있다. 피 묻은 의자, 엎어진 커피잔. 사람은 없다.',loc:'레드 스타 · C동 경비실'},
+   {who:'',t:'사물함에서 군복 바지와 낡은 운동화를 꺼낸다. 맞지 않는다. 상관없다.'},
+   {who:'',t:'의자 밑에 경비병이 쓰러져 있다. 허리춤에 리볼버. 실린더를 열어 보니 세 발.'},
+   {who:KAIN,tag:K,t:'(쏘는 법을 아는 것 같다. 손이 멋대로 반응한다. 나… 군인이었던 걸까.)'},
+   {who:'',t:'깨진 거울에 처음 보는 얼굴이 비친다. 짙은 눈썹, 눈 밑을 가르는 붉은 줄.'},
+   {who:KAIN,tag:K,t:'(이게… 나야?)'},
+   {who:'',t:'그 순간 심장이 미친 듯이 뛴다. 거울 속 얼굴이 빨갛게 번진다.',set:{inf:67},hl:'hud',fx:'blood',hint:'왼쪽 위가 감염도입니다. 65%를 넘으면 환각이 시작되고, 85%가 한계입니다.'},
+   {who:KAIN,tag:K,t:'(숨, 숨이… 안 쉬어져…)'},
+   {who:'',t:'엎어진 의료 카트 밑으로 빨간 앰플 두 개가 굴러 나와 있다. 손이 떨려서 잘 안 잡힌다.',set:{amp:2},hl:'ampBtn',wait:'amp',hint:'「억제제 주사」 버튼을 누르거나 Q 키를 눌러 주사하세요.'},
+   {who:KAIN,tag:K,t:'…하아… 하아…'},
+   {who:'',t:'심장이 한 박자 늦어진다. 나은 게 아니다. 미뤄진 것이다.',hint:'억제제는 치료가 아닙니다. 감염도를 잠깐 낮출 뿐이고, 수량이 정해져 있습니다.'},
+   {who:'',t:'복도 저편에서 군화 소리. 둘이다. 무전 소리가 섞여 있다.',s:'knock'},
+   {who:'레드 스타 병사',tag:'',t:'K-17 봤어? 사령관님이 산 채로 데려오래. 산 채로.'},
+   {who:'레드 스타 병사',tag:'',t:'미쳤냐, C동에 지금 뭐가 풀렸는데… 야, 저기 문 열려 있지 않냐?'},
+   {choices:[
+     {l:'환기구로 기어 들어간다',h:'조용히',d:{},next:[
+       {who:'',t:'좁다. 케이블이 어딘가에 걸린다. 숨소리가 너무 크게 들린다.'},
+       {who:'',t:'발소리가 바로 밑에서 멈춘다. …다시 멀어진다.'},
+       {who:KAIN,tag:K,t:'(무섭다. 이상하다. 무서운 게 느껴진다는 게.)'}]},
+     {l:'문 뒤에 붙어 리볼버를 쥔다',h:'긴장',d:{inf:3},next:[
+       {who:'',t:'문틈으로 손전등 빛이 지나간다. 방아쇠에 건 손가락이 하얗게 질린다.'},
+       {who:'레드 스타 병사',tag:'',t:'…아무것도 없네. 가자, 여기 냄새 진짜.'},
+       {who:KAIN,tag:K,t:'(쐈으면… 다 몰려왔겠지.)'}]}
+   ]},
+   {who:'',t:'복도 끝에 뭔가 서 있다. 등을 돌리고, 쓰러진 연구원 위로 고개를 숙이고 있다.',loc:'레드 스타 · C동 복도',hint:'선택지 오른쪽에 붙은 짧은 글이 그 선택의 대가입니다.'},
+   {choices:[
+     {l:'벽에 붙어서 지나간다',h:'조용히',d:{},next:[
+       {who:'',t:'숨 참고 열두 걸음. 놈은 끝내 돌아보지 않았다.'},
+       {who:'',t:'지나가며 본 연구원의 얼굴이 아직 놀란 표정이다.'}]},
+     {l:'깨진 유리로 뒤에서 찌른다',h:'근접 — 피 접촉',d:{inf:8},next:[
+       {who:'',t:'유리 조각이 목에 박힌다. 손목으로 뜨거운 게 흘러내린다.',fx:'blood',s:'wet'},
+       {who:'',t:'놈이 멈출 때까지 손을 놓지 못했다. 다 끝나고도 한참.'},
+       {who:'',t:'심장이 다시 빨라진다.',hint:'근접으로 처리하면 빠르지만, 피가 닿으면 감염도가 오릅니다. 피는 양날의 검입니다.'}]}
+   ]},
+   {who:'',t:'계단참. 흰 가운을 입은 연구원 하나가 벽에 기대 주저앉아 있다. 팔에 물린 자국.',loc:'레드 스타 · 비상계단'},
+   {who:'연구원',tag:'',t:'K… K-17…? 너, 너 어떻게…'},
+   {who:'연구원',tag:'',t:'나가면 안 돼… 너 나가면… 다…'},
+   {choices:[
+     {l:'"다, 뭐."',h:'',d:{},next:[
+       {who:KAIN,tag:K,t:'다, 뭐. 똑바로 말해.'},
+       {who:'연구원',tag:'',t:'네 피… 네 피 안에… 우리가 만든 게… 전부…',fx:'shake'},
+       {who:'',t:'말이 끊긴다. 그의 눈동자가 천천히 흐려진다.'},
+       {who:KAIN,tag:K,t:'…야. 야!'}]},
+     {l:'그냥 지나친다',h:'',d:{},next:[
+       {who:'',t:'계단을 내려가는 동안 뒤에서 그가 계속 부른다. 이름이 아니라, 번호를.'}]}
+   ]},
+   {who:'',t:'비상구. 철문 옆 카드 리더기에 빨간불이 들어와 있다.'},
+   {choices:[
+     {l:'패널을 뜯어 전선을 맞댄다',h:'',d:{},next:[
+       {who:'',t:'나이프 끝으로 나사를 푼다. 빨강, 검정. 손이 알아서 움직인다.'},
+       {who:'',t:'딸깍. 초록불.',s:'ui'},
+       {who:KAIN,tag:K,t:'(이런 걸 언제 배웠지.)'}]},
+     {l:'어깨로 들이받는다',h:'소음',d:{inf:3},next:[
+       {who:'',t:'한 번, 두 번. 세 번째에 경첩이 날아간다.',fx:'shake',s:'slam'},
+       {who:'',t:'위층 어딘가에서 누가 소리친다. 저쪽이다!'}]}
+   ]},
+   {who:'',t:'문 너머로 찬 바람이 들어온다. 처음 맡아 보는 냄새다. 아니, 너무 오랜만이라 잊은 냄새.',hl:'mbtn',hint:'Esc 키나 오른쪽 위 ☰ 를 누르면 메뉴가 열립니다. 저장 · 불러오기 · 설정이 있습니다.'},
+   {who:KAIN,tag:K,t:'(나가자. 뒤돌아보지 말고.)',hint:'중요한 선택은 고르는 순간 자동 저장되고, 되돌릴 수 없습니다.'}
+ ]},
+ /* ═════ 오프닝 후반 ═════ */
+ {id:'op2',type:'cine',act:'OPENING',loc:'되다 만 것',amb:'port',cards:[
+   {k:'narr',t:'뛴다. 계단, 복도, 철문, 또 계단.',fx:'run'},
+   {k:'narr',t:'뒤에서 무언가가 사람의 목소리로 운다.',fx:'run'},
+   {k:'narr',t:'남은 앰플을 팔에 꽂는다.\n숨이 좀 쉬어진다.',fx:'inject',s:'amp'},
+   {k:'vo',t:'모두가 죽거나, 괴물이 됐다.',fx:''},
+   {k:'vo',t:'난 둘 다 되지 못했다.',fx:''},
+   {k:'vo',t:'…그게 축복인지 저주인지,\n아직 모른다.',fx:''},
+   {k:'narr',t:'마지막 문이 열린다.',fx:'break',s:'slam'},
+   {k:'narr',t:'폐허가 된 세계의 하늘.\n멀리, 붉은 항구의 연기.',fx:'sky'},
+   {k:'narr',t:'바람에서 재 냄새가 난다.\n아무도 나를 기다리지 않는다.',fx:'sky'},
+   {k:'big',t:'CODE :\nTHE INCOMPLETE',fx:'sky',dur:5200},
+   {k:'cap',t:'공백기',fx:''},
+   {k:'narr',t:'며칠을 걸었는지 모르겠다.\n앰플은 진작 떨어졌고, 열이 안 내린다.',fx:'run'},
+   {k:'narr',t:'버려진 차에서 잤다.\n꿈에서 누가 계속 번호를 불렀다.',fx:'glass'},
+   {k:'narr',t:'쓰러지기 직전에 노란 불빛 하나가 보였다.',fx:'hublight'},
+   {k:'spk',t:'"거기 서! 손 들어!\n…야, 의무병 불러! 이 사람 아직 숨 쉰다!"',fx:'hublight'},
+   {k:'cap',t:'노르드 기지',fx:'hublight'},
+   {k:'cap',t:'ACT 1 · 1장\n붉은 항구',fx:'',dur:3400}
+ ]},
+ /* ═════ 1장 ① 노르드 기지 ═════ */
+ {id:'hub1',type:'dlg',act:'ACT 1 · 1장',loc:'노르드 기지 · 정비고',bg:'hub',amb:'title',init:{inf:48,amp:0},nodes:[
+   {who:'',t:'노르드 기지 정비고. 용접 불꽃이 튀고 기름 냄새가 진하다.',f:1},
+   {who:LEO,tag:'정비병',t:'어? 어어, 깼다! 야, 너 사흘 내리 잤어. 진짜 죽은 줄 알았잖아.'},
+   {who:'',t:'남자의 눈이 카인 목덜미의 금속 포트에 잠깐 머문다. 웃음이 아주 잠깐 굳는다.'},
+   {who:LEO,tag:'정비병',t:'…그거 뭐냐고 물어보면 실례겠지? 응, 안 물어볼게.\n대신 그 리볼버 좀 줘 봐. 솔직히 총이 너보다 상태가 안 좋아.'},
+   {choices:[
+     {l:'"고칠 수 있어?"',h:'',d:{},next:[
+       {who:KAIN,tag:K,t:'…고칠 수 있어?',f:1},
+       {who:LEO,tag:'정비병',t:'와, 말을 하네! 고칠 수 있냐니, 이걸 못 고치면 나 정비병 그만둔다. 앉아 있어.'}]},
+     {l:'말없이 리볼버를 건넨다',h:'',d:{},next:[
+       {who:'',t:'리볼버를 작업대에 올려놓는다.',f:0},
+       {who:LEO,tag:'정비병',t:'과묵한 손님. 좋아, 좋아. 난 레오야. 레오 카르. 대답 안 해도 돼, 내가 두 사람 몫으로 떠들 테니까.'}]}
+   ]},
+   {who:'',t:'의무실. 소독약 냄새. 차가운 바늘이 팔에 들어온다.',loc:'노르드 기지 · 의무실'},
+   {who:HANNA,tag:'의무병',t:'{inf}%.\n…이 수치로 두 발로 걸어 다니는 사람, 나 처음 봐.'},
+   {who:KAIN,tag:K,t:'그게 무슨 뜻이야.',f:0},
+   {who:HANNA,tag:'의무병',t:'벌써 변했어야 한다는 뜻. 근데 안 변했어. 그러니까 네가 뭔지 궁금해 죽겠다는 뜻이고.'},
+   {who:HANNA,tag:'의무병',t:'목에 박힌 거, 레드 스타 장비잖아. 거기서 나왔지?'},
+   {who:KAIN,tag:K,t:'…기억 안 나.',f:3},
+   {who:HANNA,tag:'의무병',t:'…그래. 그럼 그렇게 적어 둘게. 난 한나야.\n네가 오늘부터 내 환자라는 것만 기억해.'},
+   {who:HANNA,tag:'의무병',t:'억제제 네 개. 이번 달에 만든 거 전부야.\n떨어지면 더 없어. 진짜로. 함부로 쓰면 나 화낸다.',set:{amp:4},hl:'ampBtn'},
+   {who:ECHO,tag:'통신병',t:'저기요! 아, 맞다, 처음 뵙죠! 에코예요! 와, 진짜 깨셨구나, 다행이다…',loc:'노르드 기지 · 통신실'},
+   {who:ECHO,tag:'통신병',t:'아 그게 중요한 게 아니고! 붉은 항구 선착장에서 구조 신호가 잡혔어요.\n제가 사흘을 불렀는데, 오늘 처음으로 대답이 왔어요. 사람이 있어요, 진짜로.'},
+   {who:HANNA,tag:'의무병',t:'그 항구, 사태 터지기 직전에 군 화물선이 들어왔던 데야.\n뭘 싣고 왔는지 아는 사람이 아무도 없어. 그게 마음에 걸려.'},
+   {who:LEO,tag:'정비병',t:'항구면 잠긴 컨테이너 천지잖아. 나도 갈래, 나도.\n문은 내가 열게. 안에서 뭐 튀어나오면… 그건 네가 해 주라.'},
+   {who:KAIN,tag:K,t:'…해 지기 전에 출발해.',f:1},
+   {who:ECHO,tag:'통신병',t:'고마워요. 진짜, 진짜 고마워요.'}
+ ]},
+ /* ═════ 1장 ② 붉은 항구 ═════ */
+ {id:'port',type:'dlg',act:'ACT 1 · 1장',loc:'붉은 항구 · 외곽 선착장',bg:'port',amb:'port',nodes:[
+   {who:'',t:'항구까지 반나절. 걷는 동안에도 몸이 조금씩 뜨거워진다.',add:{inf:1},f:1,hint:'지역을 옮길 때마다 감염도가 조금씩 오릅니다.'},
+   {who:'',t:'녹슨 크레인이 바람에 삐걱거린다. 바닷물 냄새에 쇠 냄새가 섞여 있다.'},
+   {who:LEO,tag:'정비병',t:'와… 여기 원래 이렇게 조용했나. 어렸을 때 아빠랑 낚시 왔었는데.'},
+   {who:'',t:'통로 한가운데, 감염자 하나가 시체 위에 쪼그리고 앉아 있다. 뭔가를 먹는 소리.',f:0},
+   {who:HANNA,tag:'의무병',t:'돌아가자. 저쪽으로 돌면 십 분이면 돼.'},
+   {who:LEO,tag:'정비병',t:'십 분이면 신호 끊길 수도 있잖아. 에코가 사흘을 불렀다고.'},
+   {choices:[
+     {l:'돌아서 간다',h:'조용히 — 시간 소모',d:{ctl:1},next:[
+       {who:'',t:'컨테이너 사이로 돈다. 십 분이 꽤 길다.',f:1},
+       {who:LEO,tag:'정비병',t:'…그래, 네 말이 맞지. 안 싸우는 게 이기는 거지.'}]},
+     {l:'나이프로 처리한다',h:'근접 — 피 접촉',d:{inf:6},next:[
+       {who:'',t:'목 뒤로 칼을 넣는다. 피가 소매 안으로 스민다.',f:2,fx:'blood',s:'wet'},
+       {who:'',t:'심장 박동이 확 빨라진다.',f:3},
+       {who:HANNA,tag:'의무병',t:'닦아. 빨리. 마르면 안 지워져.'},
+       {choices:[
+         {l:'멈춰서 피를 닦는다',h:'감염도 ↓',d:{inf:-4},next:[{who:'',t:'천으로 박박 문지른다. 박동이 조금 가라앉는다.',f:1}]},
+         {l:'그냥 간다',h:'시간 절약',d:{},next:[{who:'',t:'소매가 뻣뻣하게 굳어 간다.',f:0},{who:HANNA,tag:'의무병',t:'…고집하고는.'}]}]}]},
+     {l:'리볼버로 쏜다',h:'탄약 −1 · 소음',d:{},flag:{loud:'y'},next:[
+       {who:'',t:'총소리가 컨테이너 사이를 몇 번이고 울린다.',f:2,fx:'flash',s:'shot'},
+       {who:LEO,tag:'정비병',t:'…야. 야, 방금 저 안쪽에서 뭐 움직였지? 움직였잖아.',f:0}]}
+   ]},
+   {who:'',t:'컨테이너 틈에 사람 여섯이 숨어 있다. 그 사이에서 애 우는 소리가 난다.',loc:'붉은 항구 · 제3 하역장',f:1},
+   {who:'',t:'여자애 하나. 팔뚝에 이빨 자국. 한나의 분석기에 빨간불이 들어온다. 초기 양성.'},
+   {who:'생존자',tag:'선착장',t:'양성이잖아! 제2조대로 해! 당신 군인 아니야? 우리까지 다 죽일 거야?'},
+   {who:ECHO,tag:'통신병 · 무전',t:'카인, 제발요. 쏘지 마요. 이제 막 양성 뜬 거잖아요.\n걔 아직 말도 하잖아요…'},
+   {who:HANNA,tag:'의무병',t:'이제 막 양성이라 쏘는 거야. 더 늦으면 저 애가 우릴 문다.\n…"살릴 수 있는 자"에 저 애는 없어.'},
+   {who:LEO,tag:'정비병',t:'야, 한나! 애라고!'},
+   {who:HANNA,tag:'의무병',t:'알아! 나도 눈 있다고! 나라고 이러고 싶은 줄 알아?!'},
+   {who:'소녀',tag:'',t:'저, 저 괜찮아요… 진짜 괜찮은데…\n엄마한테 가면 안 돼요? 엄마가 여기서 기다리랬는데…'},
+   {who:KAIN,tag:K,t:'…',f:0},
+   {who:KAIN,tag:K,t:'(저 잇자국. 여섯 시간 뒤의 저 애가, 언젠가의 나다.)',f:3},
+   {choices:[
+     {l:'제2조대로 처리한다',h:'생존자 신뢰',d:{hum:-2},flag:{girl:'shot'},lock:1,next:[
+       {who:KAIN,tag:K,t:'…눈 감아.',f:2},
+       {who:'소녀',tag:'',t:'네…? 아저씨, 왜…'},
+       {who:'',t:'방아쇠는 가벼웠다. 그게 제일 역겨웠다.',f:3,fx:'flash',s:'shot'},
+       {who:'생존자',tag:'선착장',t:'…창고 열쇠야. 필요한 거 가져가.'},
+       {who:LEO,tag:'정비병',t:'…젠장.'},
+       {who:'',t:'레오가 컨테이너를 걷어찬다. 무전기에선 한참 동안 아무 소리도 안 난다.'}]},
+     {l:'억제제를 놔 준다',h:'억제제 −1',d:{amp:-1,hum:2},need:{amp:1},flag:{girl:'dose'},lock:1,next:[
+       {who:KAIN,tag:K,t:'팔 줘. 따끔할 거야.',f:1},
+       {who:HANNA,tag:'의무병',t:'그거 네 수명이야, 카인. …나중에 네가 떨 때 후회하지 마.',s:'amp'},
+       {who:ECHO,tag:'통신병 · 무전',t:'고마워요… 진짜, 고마워요. (훌쩍) 아, 아니에요, 안 울어요.'},
+       {who:'소녀',tag:'',t:'…안 아파요. 아저씨 손 따뜻하다.'},
+       {who:'',t:'레오가 말없이 카인의 어깨를 꽉 쥐었다 놓는다.'}]},
+     {l:'그냥 살려 둔다',h:'생존자 이탈',d:{hum:1},flag:{girl:'spare'},lock:1,next:[
+       {who:KAIN,tag:K,t:'안 쏴.',f:0},
+       {who:'생존자',tag:'선착장',t:'미쳤구나. 우린 간다. 저 애 변하면 그건 당신이 책임져!'},
+       {who:HANNA,tag:'의무병',t:'…기록해 둬. 오늘 네가 내린 결정.'},
+       {who:ECHO,tag:'통신병 · 무전',t:'기지로 데려와요! 격리실 하나 비어 있어요. 제가 옆에 있을게요.'},
+       {who:'소녀',tag:'',t:'…고맙습니다.'}]}
+   ]},
+   {who:'',t:'하역 사무소. 책상에 먼지가 쌓여 있고, 구석에 잠긴 군용 보관함이 있다.',loc:'붉은 항구 · 하역 사무소',f:1},
+   {who:LEO,tag:'정비병',t:'삼십 초만 줘. 아니, 이십 초.'},
+   {who:'',t:'정확히 이십 초 만에 열린다.'},
+   {who:LEO,tag:'정비병',t:'봤지? 봤지? …아무도 안 봤구나.'},
+   {who:'',t:'안에 송장 한 장. 군용 인장이 찍혀 있다.',add:{aw:1},doc:{h:'군 화물 송장',no:'RS-0417',rows:[['발송처','레드 스타 격리 기지'],['도착지','붉은 항구 제3 하역장'],['품목','배양 시료 Ø'],['수량','1 (봉인 용기)'],['취급','냉장 · 개봉 금지']],note:'비고: 누출 시 제2조 적용.',stamp:'기밀'}},
+   {who:HANNA,tag:'의무병',t:'누출 "시"….\n새어 나갈 걸 처음부터 계산한 문서야. 이 사람들, 알고 있었어.'},
+   {who:KAIN,tag:K,t:'(레드 스타. 그 이름을 들으면 목덜미의 포트가 시리다.)',f:3},
+   {who:ECHO,tag:'통신병 · 무전',t:'카인? 하역장 안쪽에 뭐가 있어요. 열원이 엄청 커요.\n근데 이게… 뛰어요. 심장처럼. 무서워요, 이거.',fx:'shake'}
+ ]},
+ /* ═════ 1장 ③ 모항의 블리더 ═════ */
+ {id:'boss',type:'dlg',act:'ACT 1 · 1장',loc:'붉은 항구 · 무너진 하역장',bg:'boss',amb:'port',nodes:[
+   {who:'',t:'무너진 하역장. 컨테이너 사이로 거대한 살덩이가 부풀었다 꺼졌다 한다.',f:0,fx:'shake'},
+   {who:'',t:'쿵. 쿵. 내 심장이랑 박자가 똑같다.'},
+   {who:'',t:'아까 그 총소리 때문인가. 저게 이쪽으로 몸을 틀고 있다.',iff:['loud','y'],add:{inf:2},fx:'shake'},
+   {who:LEO,tag:'정비병',t:'저, 저게 뭐야… 저것도 사람이었어?'},
+   {who:KAIN,tag:K,t:'(저건… 멈추질 못하는 거다. 나처럼.)',f:3},
+   {who:'',t:'살덩이가 갈라지면서 바닥에 피가 쏟아진다. 발 디딜 데가 점점 줄어든다.',fx:'blood',hint:'피에 잠기지 마세요. 닿는 만큼 감염도가 오릅니다.'},
+   {choices:[
+     {l:'크레인 사다리로 올라간다',h:'안전 — 느림',d:{ctl:1},next:[
+       {who:'',t:'녹슨 사다리를 오른다. 밑에서 피가 차오른다.',f:0}]},
+     {l:'피를 밟고 엄폐물까지 뛴다',h:'빠름 — 피 접촉',d:{inf:6},next:[
+       {who:'',t:'발목까지 잠긴다. 따뜻하다. 그게 싫다.',f:2,fx:'blood',s:'wet'}]}
+   ]},
+   {who:'',t:'혈관 다발이 오므라든다. 쉬이이익—',s:'hiss',hint:'뿜기 직전에 숨 들이쉬는 소리가 납니다. 소리를 듣고 움직이세요.'},
+   {choices:[
+     {l:'소리가 끝날 때까지 기다린다',h:'타이밍',d:{},next:[
+       {who:'',t:'피 세 줄기가 머리 위로 지나간다. 엄폐물이 시뻘겋게 젖는다.',f:0,fx:'shake'}]},
+     {l:'지금 뛴다',h:'위험',d:{inf:8},next:[
+       {who:'',t:'한 줄기가 어깨를 때린다.',f:2,fx:'blood',s:'wet'},
+       {who:KAIN,tag:K,t:'크윽… 아직… 아직 내 피가 아니야.',f:2},
+       {who:HANNA,tag:'의무병',t:'카인! 괜찮아?! 대답해!'}]}
+   ]},
+   {who:'',t:'피를 뿜고 나서, 안쪽 핵이 드러난다. 쏠 거면 지금이다.',f:0,fx:'flash',s:'shot'},
+   {who:LEO,tag:'정비병',t:'카인! 크레인 전원 살렸어! 저 위로 훅 떨어뜨릴 수 있어! 신호만 줘!'},
+   {who:'속삭임',tag:'',t:'놓아버려. 아프지 않아. 더 빠르고, 더 강해져.',min:65,f:3},
+   {who:KAIN,tag:K,t:'(목소리는 늘 내 목소리였다. 그래서 무서웠다.)',min:65,f:3},
+   {choices:[
+     {l:'크레인 훅을 떨어뜨린다',h:'절제',d:{ctl:2},flag:{boss:'crane'},lock:1,next:[
+       {who:KAIN,tag:K,t:'레오! 지금!',f:2},
+       {who:'',t:'훅이 떨어져 살덩이를 꿰뚫고 들어 올린다. 매달린 것에서 피가 비처럼 쏟아진다.',f:0,fx:'shake',s:'slam'}]},
+     {l:'맨손으로 핵을 찢는다',h:'폭주 — 감염도 급상승',d:{inf:13,ctl:-2},flag:{boss:'rage'},lock:1,next:[
+       {who:'',t:'눈앞이 빨개진다. 손이 먼저 나간다.',f:2,fx:'blood',s:'wet'},
+       {who:'',t:'찢는 소리가 내 것인지 저것의 것인지 모르겠다.',f:2,fx:'blood',s:'wet'},
+       {who:HANNA,tag:'의무병',t:'카인! 멈춰! 멈추라고! …제발!'}]}
+   ]},
+   {who:'',t:'심장음이 느려지다 — 뚝.',f:0},
+   {who:'',t:'정적. 빗소리처럼 떨어지는 핏방울.'},
+   {who:KAIN,tag:K,t:'…너도 멈추고 싶었냐.',f:3},
+   {who:LEO,tag:'정비병',t:'…카인. 괜찮냐? 너 지금 표정이… 아니다. 가자. 집에 가자.'}
+ ]},
+ /* ═════ 1장 ④ 귀환 ═════ */
+ {id:'hub2',type:'dlg',act:'ACT 1 · 1장',loc:'노르드 기지 · 밤',bg:'hub',amb:'title',nodes:[
+   {who:'',t:'노르드 기지. 밤. 발전기가 낮게 운다.',f:1},
+   {who:HANNA,tag:'의무병',t:'{inf}%. 오늘 무리했어.\n…잘했다는 말은 안 할 거야. 근데 살아서 온 건 잘했어.'},
+   {who:HANNA,tag:'의무병',t:'손 아직 떨리네. 그거, 네가 하고 싶어서 한 거 아니지? …그래. 알아.',iff:['boss','rage']},
+   {who:HANNA,tag:'의무병',t:'두 개 더. 아껴 써. 다음 건 없을 수도 있어.',add:{amp:2},hl:'ampBtn'},
+   {who:HANNA,tag:'의무병',t:'오늘 네 결정은 규정대로였어. …규정이 옳다는 뜻은 아니야. 나도 그렇고.',iff:['girl','shot']},
+   {who:HANNA,tag:'의무병',t:'그 애, 열이 내렸대. 며칠은 벌었어. 네 며칠을 떼어서.\n…바보 같은 짓이었어. 고마운 바보.',iff:['girl','dose']},
+   {who:ECHO,tag:'통신병',t:'그 애 격리실에서 자요. 아까 이름도 알려 줬어요. 미라래요.\n제가 노래 불러 줬더니 웃었어요. 진짜로요.',iff:['girl','spare']},
+   {who:LEO,tag:'정비병',t:'야, 둘이 또 숫자 얘기해? 세상 안 망한 사람처럼 카드나 치자니까.\n오늘 하루쯤은 그래도 되잖아. 응?'},
+   {who:ECHO,tag:'통신병',t:'…여기 23번 주파수, 누구 없어요… 들리면…'},
+   {who:'',t:'에코의 목소리가 아주 작아진다. 카인은 무전기를 한참 바라본다.',f:0},
+   {who:KAIN,tag:K,t:'(이상하게, 이 소음이 나를 아직 사람으로 묶어 두고 있었다.)',f:1},
+   {who:HANNA,tag:'의무병',t:'그 송장 말이야. 출발지 따라가면 레드 스타야.\n근데 거긴 지금 들어갈 방법이 없어.'},
+   {who:ECHO,tag:'통신병',t:'단서는 두 군데예요! 검은 숲에 추락한 수송기 블랙박스 신호가 아직 살아 있고요,\n항구 지하에 군 연구 시설이 있대요.'},
+   {who:LEO,tag:'정비병',t:'어디부터 갈래? 어차피 둘 다 가야 될 거 같은데.',hint:'두 곳 모두 다녀와야 다음 장으로 넘어갑니다. 순서는 자유입니다.'},
+   {choices:[
+     {l:'검은 숲부터 간다',h:'블랙박스',d:{},go:'t_forest',next:[{who:KAIN,tag:K,t:'숲부터.',f:1}]},
+     {l:'항구 지하부터 간다',h:'연구 시설',d:{},go:'t_deep',next:[{who:KAIN,tag:K,t:'지하부터.',f:1}]}
+   ]}
+ ]},
+ /* ═════ 2장 — 검은 숲 ═════ */
+ {id:'t_forest',type:'cine',act:'ACT 2 · 2장',loc:'검은 숲',amb:'title',cards:[
+   {k:'cap',t:'ACT 2 · 2장\n검은 숲',fx:'',dur:3400}
+ ]},
+ {id:'forest',type:'dlg',act:'ACT 2 · 2장',loc:'검은 숲 · 폭격 지대',bg:'forest',amb:'title',next:()=>S.fl.deepDone?'t_hub3':'mid',nodes:[
+   {who:'',t:'검은 숲. 폭격 맞은 나무들이 시커멓게 서 있다. 새소리가 하나도 없다.',add:{inf:1},f:1},
+   {who:LEO,tag:'정비병',t:'…야, 여기 너무 조용하다. 나 이런 데 진짜 싫어. 차라리 시끄러운 게 낫지.'},
+   {who:ECHO,tag:'통신병 · 무전',t:'들려요? 블랙박스 신호, 북동쪽으로 오백 미터예요.\n…근데 그 근처에 열원이 좀 많아요.'},
+   {who:LEO,tag:'정비병',t:'좀 많다는 게 몇 개야?'},
+   {who:ECHO,tag:'통신병 · 무전',t:'…세다가 무서워서 그만뒀어요.'},
+   {who:'',t:'추락한 수송기. 날개 한쪽이 나무에 걸려 있다. 동체 주변을 감염자 여섯이 서성인다.',f:0},
+   {who:HANNA,tag:'의무병',t:'저거 가져오자고 감염도 올리는 거, 난 반대야.\n그냥 상자야, 카인. 네 목숨이랑 바꿀 물건 아니야.'},
+   {who:ECHO,tag:'통신병 · 무전',t:'K-17 이송 기록일 수도 있어요! 카인 이름이 거기 있을지도 모른다고요.\n자기가 누군지 모르는 채로 사는 거… 그거 너무 슬프잖아요.'},
+   {who:KAIN,tag:K,t:'…',f:0},
+   {choices:[
+     {l:'뚫고 들어가 블랙박스를 가져온다',h:'위험 — 감염도 ↑',d:{inf:7,aw:2},flag:{box:'got'},lock:1,next:[
+       {who:KAIN,tag:K,t:'모르는 채로 죽는 것보단.',f:2},
+       {who:'',t:'둘은 칼로 처리한다. 세 번째가 소매를 문다.',f:2,fx:'blood',s:'wet'},
+       {who:'',t:'조종석 밑에서 주황색 상자를 뜯어낸다.',f:1},
+       {who:ECHO,tag:'통신병 · 무전',t:'받았어요! 잠깐만요, 이거… 수송 목록에 K 번호가 줄줄이 있어요. 01부터 17까지.'},
+       {who:HANNA,tag:'의무병',t:'17번 옆에. 뭐라고 적혀 있어.'},
+       {who:ECHO,tag:'통신병 · 무전',t:'…"생존. 회수 1순위."'},
+       {who:KAIN,tag:K,t:'(회수. 사람한테 쓰는 말이 아니다.)',f:3},
+       {who:'',t:'알고 싶었다. 그게 나를 더 망가뜨릴 걸 알면서도.'}]},
+     {l:'포기하고 돌아선다',h:'안전',d:{ctl:1},flag:{box:'left'},lock:1,next:[
+       {who:KAIN,tag:K,t:'됐어. 가자.',f:1},
+       {who:ECHO,tag:'통신병 · 무전',t:'…네. 알겠어요. 아니에요, 카인 말이 맞아요. 살아야죠.'},
+       {who:'',t:'돌아서는데 뒤에서 블랙박스 신호음이 계속 삑삑거린다. 부르는 것처럼.'}]}
+   ]},
+   {who:'',t:'돌아가는 길. 레오가 걸음을 멈춘다.'},
+   {who:LEO,tag:'정비병',t:'야. 방금 저 나무 뒤에… 아니다. 아무것도 아냐. 아무것도 아니라고 해 줘.'},
+   {who:'',t:'뭔가 빠르게 지나간다. 돌아보면 없다.',f:0,fx:'shake'},
+   {who:ECHO,tag:'통신병 · 무전',t:'카인, 열원이… 두 개예요. 아니 세 개.\n뭐가 진짜인지 모르겠어요, 무서워요, 카인—',s:'hiss'},
+   {who:'',t:'무전이 지직거리다 끊긴다.'},
+   {amb:'hunt',who:'',t:'나무 위에서 뭔가 내려다보고 있다. 사람만 한데, 사람처럼 앉아 있지 않다.',f:0,hint:'포식자는 소리를 듣고 움직입니다. 총을 쏘면 위치가 드러납니다.'},
+   {choices:[
+     {l:'숨죽이고 기다린다',h:'조용히',d:{ctl:1},next:[
+       {who:'',t:'발소리가 오른쪽에서 났다가 왼쪽에서 난다. 기다린다. 레오의 숨소리가 떨린다.',f:0},
+       {who:'',t:'놈이 내려온다. 바로 앞에 덫이 깔려 있다. 놈이 깔아 둔 거다.',f:1}]},
+     {l:'소리 나는 쪽으로 쏜다',h:'탄약 · 소음',d:{inf:5},next:[
+       {who:'',t:'탕. 맞은 건 그림자였다.',f:2,fx:'flash',s:'shot'},
+       {who:'',t:'뒤에서 뭔가 덮친다. 어깨가 찢어진다.',f:3,fx:'blood',s:'wet'},
+       {who:LEO,tag:'정비병',t:'카인!!'}]}
+   ]},
+   {who:'',t:'그림자가 셋으로 갈라진다. 그중 하나만 발소리가 난다.',min:65,f:3},
+   {who:'',t:'놈이 울부짖는다. 그 끝에, 사람 말 같은 소리가 섞여 있다.'},
+   {who:KAIN,tag:K,t:'…방금. 말을 하려던 거냐?',f:0},
+   {who:'',t:'놈을 덫 쪽으로 끌어들인다. 쇠 이빨이 다리를 문다.',fx:'shake',s:'slam'},
+   {who:'',t:'쓰러진 놈이 카인을 올려다본다. 눈이 생각보다 멀쩡하다. 너무 멀쩡하다.'},
+   {who:'포식자',tag:'',t:'…너도… 견디는구나…'},
+   {who:'포식자',tag:'',t:'…도… 와…'},
+   {who:'',t:'그것은 나를 적으로 보지 않았다. 동족으로 봤다. 그게 방아쇠보다 무거웠다.',f:3},
+   {choices:[
+     {l:'끝내 준다',h:'',d:{hum:1},flag:{pred:'end'},next:[
+       {who:KAIN,tag:K,t:'…나도 그럴 거다. 언젠가.',f:3},
+       {who:'',t:'총소리가 숲 끝까지 퍼진다.',f:3,fx:'flash',s:'shot'},
+       {who:KAIN,tag:K,t:'…미안.',f:3}]},
+     {l:'그냥 두고 간다',h:'',d:{},flag:{pred:'left'},next:[
+       {who:'',t:'총구를 내린다. 쏠 수가 없다. 거울을 쏘는 것 같아서.',f:0},
+       {who:'',t:'등 뒤에서 놈이 오래 숨을 몰아쉰다.'}]}
+   ]},
+   {who:LEO,tag:'정비병',t:'야… 쟤, 아까 말한 거 맞지? 말했지?',amb:'forest'},
+   {who:KAIN,tag:K,t:'…못 들었어.',f:1},
+   {who:LEO,tag:'정비병',t:'…그래. 나도 못 들은 걸로 할게.',flag:{forestDone:'y'}}
+ ]},
+ /* ═════ 2장 — 붉은 항구 지하 ═════ */
+ {id:'t_deep',type:'cine',act:'ACT 2 · 2장',loc:'붉은 항구 지하',amb:'port',cards:[
+   {k:'cap',t:'ACT 2 · 2장\n붉은 항구 지하',fx:'',dur:3400}
+ ]},
+ {id:'deep',type:'dlg',act:'ACT 2 · 2장',loc:'붉은 항구 · 지하 연구 시설',bg:'deep',amb:'port',next:()=>S.fl.forestDone?'t_hub3':'mid',nodes:[
+   {who:'',t:'항구 지하. 바닷물이 무릎까지 차 있다. 손전등에 벽의 레드 스타 마크가 비친다.',add:{inf:1},f:1},
+   {who:LEO,tag:'정비병',t:'물 조심해. 이거 그냥 바닷물 아니다. 냄새가… 우욱.'},
+   {who:HANNA,tag:'의무병',t:'피가 섞여 있어. 많이는 아니야. …그래도 손은 넣지 마.'},
+   {who:'',t:'두꺼운 철문. 번호 자물쇠가 달려 있다.'},
+   {who:ECHO,tag:'통신병 · 무전',t:'아, 잠깐만요! 미라가 그러는데요, 엄마가 여기서 청소 일 했대요.\n문 번호 적은 쪽지를 아직 갖고 있대요! 엄마가 준 거라고, 꼭 쥐고 있었어요.',iff:['girl','spare'],add:{aw:1}},
+   {who:'',t:'구겨진 쪽지의 번호로 문이 열린다. 안쪽 기록실까지 한 번에.',iff:['girl','spare']},
+   {who:KAIN,tag:K,t:'(살려 둔 게, 문을 열었다.)',f:1,iff:['girl','spare']},
+   {who:ECHO,tag:'통신병 · 무전',t:'미라 오늘 처음으로 밥 다 먹었어요. 카인한테 고맙다고 꼭 전해 달래요. 꼭이요!',iff:['girl','dose']},
+   {who:LEO,tag:'정비병',t:'번호 자물쇠는 좀 걸려. 이 분만. …아니 삼 분.',iff:['girl','dose']},
+   {who:'',t:'하역장 생존자들이 준 열쇠 꾸러미에 맞는 게 하나 있다. 손에 쥔 열쇠가 이상하게 무겁다.',iff:['girl','shot']},
+   {who:'',t:'실험실. 깨진 배양조가 줄지어 있다. 바닥에 피가 말라붙어 있다.',f:0},
+   {who:'',t:'벽에 붙은 기록. 물에 젖어 글자가 번져 있다.',add:{aw:1},doc:{h:'항구 분소 · 배양 기록',no:'Ø-001',rows:[['시료','배양 시료 Ø'],['분류','0번 원주(原株)'],['1차 숙주','배양 성공'],['상태','레드 스타로 이송 완료']],note:'외부 유출 시 즉시 보고.\n…보고할 사람이 남아 있다면.',stamp:'이송 완료'}},
+   {who:HANNA,tag:'의무병',t:'원주면 제일 처음 거란 소리야. 0번….\n다 여기서 시작된 거네. 이 작은 방에서.'},
+   {who:'',t:'책상 위에 녹음기 하나. 빨간 불이 깜빡인다.'},
+   {choices:[
+     {l:'재생한다',h:'',d:{aw:1},flag:{tape:'y'},next:[
+       {who:'녹음 · 렌',tag:'레드 스타 장교',t:'…여기는 렌. 이거 남기는 거 규정 위반이다. 상관없다.\n0번은 무기가 아니야. 통제가 안 돼.'},
+       {who:'녹음 · 렌',tag:'레드 스타 장교',t:'사령관님은 그걸 모르시는 게 아니라, 신경을 안 쓰셔.'},
+       {who:'녹음 · 렌',tag:'레드 스타 장교',t:'그리고 K-17. 걔는 실패작이 아니야. 유일하게 버틴 애다.\n답이 있다면, 걔 피 안에 있어. …미안하다. 이 말을 할 자격이 나한텐 없지만.'},
+       {who:'',t:'한나가 카인을 본다. 오래. 무슨 말을 하려다 만다.',f:0}]},
+     {l:'그냥 둔다',h:'',d:{},next:[
+       {who:'',t:'빨간 불이 계속 깜빡인다. 등 뒤에서도.',f:1}]}
+   ]},
+   {who:'',t:'안쪽 구역은 물에 완전히 잠겨 있다. 기록 보관실이 그 너머다.'},
+   {choices:[
+     {l:'잠수해서 기록을 가져온다',h:'피 섞인 물 — 감염도 ↑',d:{inf:6,aw:1},flag:{dive:'y'},next:[
+       {who:HANNA,tag:'의무병',t:'야, 잠깐, 카인! …하, 진짜.'},
+       {who:'',t:'눈을 감고 들어간다. 물이 미지근하다.',f:3,fx:'blood',s:'wet'},
+       {who:'',t:'방수 상자 안에 서류철. 젖지 않았다.',f:0,doc:{h:'K 계열 — 신경 억제 케이블 이식 기록',no:'K-01 ~ K-17',rows:[['이식 부위','경추 ~ 요추 (포트 9마디)'],['목적','변이 반응 억제'],['K-01 ~ K-16','이식 후 변이 또는 사망'],['K-17','이식 유지 · 생존']],note:'케이블 제거 시 억제 해제 → 즉시 변이 예상.\n제거 금지.',stamp:'제거 금지'}},
+       {who:HANNA,tag:'의무병',t:'…네 등에 달린 거, 이거네. 이걸 사람한테 했다고. 열일곱 번이나.'}]},
+     {l:'여기까지만 한다',h:'',d:{ctl:1},next:[
+       {who:KAIN,tag:K,t:'됐어. 나가자.',f:1},
+       {who:HANNA,tag:'의무병',t:'…응. 잘 생각했어.'}]}
+   ]},
+   {who:'',t:'옆 철문이 열린다. 방탄 장비를 두른 감염자가 걸어 나온다. 헬멧에 레드 스타 마크.',fx:'shake',s:'slam',f:0},
+   {who:LEO,tag:'정비병',t:'저거… 군인이었던 거야? 우리 편이었던 사람이?'},
+   {who:HANNA,tag:'의무병',t:'귀에 뭐가 달려 있어. 신호 받는 장치야. 누가 저걸 조종하고 있어.'},
+   {choices:[
+     {l:'물에 전기를 흘린다',h:'환경 처치',d:{ctl:1},next:[
+       {who:LEO,tag:'정비병',t:'차단기 여기 있다! 다들 위로 올라가! 빨리, 빨리!'},
+       {who:'',t:'파직. 물 위로 불꽃이 튄다. 놈이 그대로 무너진다.',f:1,fx:'flash'}]},
+     {l:'정면으로 붙는다',h:'근접 — 피 접촉',d:{inf:8,ctl:-1},next:[
+       {who:'',t:'헬멧 틈으로 칼을 박는다. 세 번째에야 들어간다.',f:2,fx:'blood',s:'wet'}]}
+   ]},
+   {who:'',t:'쓰러진 놈 귀에서 장치를 떼어 낸다. 아직 신호가 들어온다.',s:'hiss'},
+   {who:RS,tag:'신호',t:'K-17. 도망칠 거리를 재지 마라. 거기 있는 거 다 보인다.\n넌 탈주병이 아니라 분실물이야.'},
+   {who:KAIN,tag:K,t:'…난 번호가 아니야.',f:2},
+   {who:RS,tag:'신호',t:'아니지. 넌 해답이야. 그래서 회수하는 거다.'},
+   {who:'',t:'장치를 밟아 부순다. 몇 번이고.',flag:{deepDone:'y'},s:'slam',f:2},
+   {who:LEO,tag:'정비병',t:'…야, 됐어. 이미 부서졌어. 카인. 됐다고.'}
+ ]},
+ /* ═════ 중간 귀환 ═════ */
+ {id:'mid',type:'dlg',act:'ACT 2',loc:'노르드 기지',bg:'hub',amb:'title',next:()=>S.fl.forestDone?'t_deep':'t_forest',nodes:[
+   {who:'',t:'노르드 기지. 이틀 만에 돌아왔다.',f:1},
+   {who:HANNA,tag:'의무병',t:'{inf}%. 이건 그냥 넘어갈 수치가 아니야. 오늘은 무조건 자. 의사 명령이야.',if:{ge:{inf:65}}},
+   {who:HANNA,tag:'의무병',t:'{inf}%. …아직은 괜찮아. 다행이다.',if:{lt:{inf:65}}},
+   {who:HANNA,tag:'의무병',t:'새로 만든 거 두 개. 재료 구하느라 좀 고생했어. 생색내는 거 맞아.',add:{amp:2},hl:'ampBtn'},
+   {who:LEO,tag:'정비병',t:'리볼버 실린더 손봤어. 이제 덜 걸릴 거야. 고맙다는 말은 카드 한 판으로 받을게.'},
+   {who:ECHO,tag:'통신병',t:'이제 항구 지하만 남았어요. 조금만 더 힘내요.',iff:['forestDone','y']},
+   {who:ECHO,tag:'통신병',t:'블랙박스 신호 아직 살아 있어요. 숲으로 가요. …저 그 숲 무서운데.',iff:['deepDone','y']},
+   {who:HANNA,tag:'의무병',t:'카인. 그… K-17 말인데.',if:{ge:{aw:2}}},
+   {who:KAIN,tag:K,t:'알아.',f:0,if:{ge:{aw:2}}},
+   {who:HANNA,tag:'의무병',t:'…그래. 그래도 넌 내 환자야. 그건 안 바뀌어.',if:{ge:{aw:2}}}
+ ]},
+ /* ═════ 3장 — 무너지는 허브 ═════ */
+ {id:'t_hub3',type:'cine',act:'ACT 2 · 3장',loc:'노르드 기지',amb:'title',cards:[
+   {k:'cap',t:'ACT 2 · 3장\n무너지는 기지',fx:'hublight',dur:3400}
+ ]},
+ {id:'hub3',type:'dlg',act:'ACT 2 · 3장',loc:'노르드 기지 · 새벽',bg:'hub',amb:'title',nodes:[
+   {who:'',t:'새벽. 확성기 소리에 잠이 깬다.',f:0},
+   {who:RS,tag:'확성기',t:'노르드 방위군에 알린다. 너희가 데리고 있는 K-17을 넘겨라.\n한 시간 준다. 안 넘기면 우리가 가지러 간다.'},
+   {who:'',t:'마당에 모인 사람들이 카인을 본다. 다들. 아무도 말이 없다.'},
+   {who:'노르드 병사',tag:'',t:'…저 사람 하나 때문에 우리 다 죽게 생겼잖아요. 넘깁시다. 넘기자고요!'},
+   {who:LEO,tag:'정비병',t:'넘기긴 뭘 넘겨! 쟤가 항구에서 우리 다 살렸어! 너 그때 어디 있었는데!'},
+   {who:HANNA,tag:'의무병',t:'…솔직하게 말할게. 레드 스타가 카인 피로 치료제를 만들 수 있으면, 넘기는 게 맞을 수도 있어.',if:{lt:{hum:1}}},
+   {who:LEO,tag:'정비병',t:'한나!!',if:{lt:{hum:1}}},
+   {who:HANNA,tag:'의무병',t:'계산하면 그렇다는 거야! 내가 그러겠다는 게 아니라… 젠장, 나도 몰라. 모르겠다고.',if:{lt:{hum:1}}},
+   {who:HANNA,tag:'의무병',t:'아무도 못 넘겨. 내 환자야. 데려가려면 나부터 쏴.',if:{ge:{hum:1}}},
+   {who:KAIN,tag:K,t:'…내가 나가면 끝나는 거잖아.',f:0},
+   {who:ECHO,tag:'통신병',t:'안 돼요! 그런 말 하지 마요, 제발…!'},
+   {who:'',t:'대답할 틈도 없었다. 동쪽 격벽 쪽에서 폭발이 터진다.',fx:'shake',s:'slam',amb:'boss'},
+   {who:'',t:'한 시간 준다더니. 십 분도 안 됐다.',s:'alarm'},
+   {who:LEO,tag:'정비병 · 무전',t:'카인! 동쪽 격벽 무너졌어! 나, 나 여기 깔렸어, 다리가 안 빠져! 카인!'},
+   {who:ECHO,tag:'통신병 · 무전',t:'서쪽 통신실이요! 사람들 아직 못 나왔어요! 문이 안 열려요, 카인, 문이 안 열려!'},
+   {who:HANNA,tag:'의무병',t:'둘 다는 못 가. 너무 멀어. …계산해. 지금.'},
+   {choices:[
+     {l:'동쪽 — 레오에게 간다',h:'',d:{},kill:'echo',lock:1,next:[
+       {who:'',t:'동쪽. 무너진 철판 밑에 레오가 깔려 있다.',f:2},
+       {who:'',t:'철판을 들어 올린다. 팔이 빠질 것 같다.',add:{inf:3},fx:'shake'},
+       {who:LEO,tag:'정비병',t:'…올 줄 알았어. 너 생각보다 정 많다? 하하… 아파 죽겠네.',f:1},
+       {who:ECHO,tag:'통신병 · 무전',t:'카인! 문 열렸어요! 사람들 다 나왔어요! 이제 저도—'},
+       {who:ECHO,tag:'통신병 · 무전',t:'어… 잠깐만요, 이거, 이거 뭐—'},
+       {who:'',t:'비명. 그리고 잡음.',fx:'blood'},
+       {who:KAIN,tag:K,t:'에코. 에코, 응답해. …유나! 유나!!',f:2},
+       {who:'',t:'지지직— 빈 주파수만 흐른다.',f:3},
+       {who:'',t:'희망은 거짓말이었다. 그 애가 끝까지 믿은. 그날 내 안에서 뭔가 하나가 꺼졌다.',f:3}]},
+     {l:'서쪽 — 에코에게 간다',h:'',d:{},kill:'leo',lock:1,next:[
+       {who:'',t:'서쪽. 통신실 문을 어깨로 들이받는다. 세 번 만에 부서진다.',f:2,fx:'shake',s:'slam'},
+       {who:ECHO,tag:'통신병',t:'카인! 여기요, 여기! 왔구나, 진짜 왔어…!'},
+       {who:'',t:'사람들을 끌어낸다. 에코가 마지막으로 나온다.',f:1},
+       {who:LEO,tag:'정비병 · 무전',t:'30초면 돼, 이거만 돌리면 격벽 다시 서. 다 같이 나가—'},
+       {who:'',t:'굉음. 무전에 잡음이 섞인다.',fx:'shake'},
+       {who:LEO,tag:'정비병 · 무전',t:'…어, 안 되겠다. 미안. 내가 늘 하나씩… 못 고쳐.'},
+       {who:KAIN,tag:K,t:'레오. 레오!',f:2},
+       {who:'',t:'그가 웃는 얼굴을 못 봤다. 그게 제일 견디기 힘들었다. 이제 나한테 농담해 줄 사람이 없었다.',f:3}]},
+     {l:'둘 다 간다',h:'',d:{},kill:'hanna',flag:{both:'y'},lock:1,next:[
+       {who:KAIN,tag:K,t:'둘 다 간다.',f:2},
+       {who:HANNA,tag:'의무병',t:'…바보. 그래, 그럼 내가 여기서 시간 벌게.'},
+       {who:'',t:'한나가 퇴로를 막아서며 억제제 상자를 던진다.',add:{amp:2},s:'amp'},
+       {who:HANNA,tag:'의무병',t:'가져가. 계산은 끝났어. 넌 "살릴 수 있는 자"야. 처음으로, 확신이 들어.'},
+       {who:KAIN,tag:K,t:'…같이 가.',f:3},
+       {who:HANNA,tag:'의무병',t:'의사가 환자 두고 가는 거 봤어? …빨리 가, K-17. …아니, 카인.'},
+       {who:'',t:'그녀는 끝에서야 내 번호가 아니라 이름을 불렀다. 뒤에서 총소리가 길게 이어진다.',f:3,s:'shot'},
+       {who:'',t:'동쪽에서 레오를 끌어내고, 서쪽에서 에코를 찾았다. 둘 다 숨 쉬고 있다.',f:1,if:{lt:{inf:65}}},
+       {who:'',t:'레오를 끌어냈다. 에코도 찾았다. 분명히 손을 잡았다. 따뜻했다.',f:1,min:65},
+       {who:'',t:'…정신을 차려 보니 손에 쥐고 있는 건 끊어진 무전기 줄이었다.',f:3,min:65,kill:'echo',fx:'blood'}]}
+   ]},
+   {who:'',t:'기지가 불탄다. 남은 사람들이 북쪽으로 흩어진다.',fx:'shake',amb:'port'},
+   {who:KAIN,tag:K,t:'레드 스타로 간다. 거기서 끝낸다.',f:2},
+   {who:LEO,tag:'정비병',t:'…혼자 보낼 줄 알았냐. 다리 하나 절어도 따라간다.',if:{alive:'leo'}},
+   {who:ECHO,tag:'통신병',t:'길은 제가 알아요. 블랙박스에 좌표 있었어요. …이번엔 저도 안 무서워요. 거짓말이에요. 무서운데 갈 거예요.',if:{alive:'echo',fl:{box:'got'}}},
+   {who:ECHO,tag:'통신병',t:'길은 어떻게든 찾아볼게요. 꼭 찾을게요.',if:{alive:'echo',nfl:{box:'got'}}},
+   {who:HANNA,tag:'의무병',t:'억제제 남은 거 다 챙겼어. 이번엔 나도 계산 안 할게.',if:{alive:'hanna'},add:{amp:2}}
+ ]},
+ /* ═════ 4장 — 레드 스타 심층부 ═════ */
+ {id:'t_rs',type:'cine',act:'ACT 3 · 4장',loc:'레드 스타',amb:'lab',cards:[
+   {k:'narr',t:'다시, 그 문 앞.',fx:'lamp'},
+   {k:'cap',t:'ACT 3 · 4장\n레드 스타 심층부',fx:'lamp',dur:3400}
+ ]},
+ {id:'rs',type:'dlg',act:'ACT 3 · 4장',loc:'레드 스타 · 격리실 구역',bg:'lab',amb:'lab',nodes:[
+   {who:'',t:'도망쳐 나온 그 문으로 다시 들어간다. 복도도, 경고등도 그대로다. 냄새까지.',add:{inf:1},f:0},
+   {who:KAIN,tag:K,t:'(돌아왔네. 내 발로.)',f:3},
+   {who:ECHO,tag:'통신병',t:'지하 4층부터는 처음 보는 구역이에요. 카인, 조심해요. 진짜로.',if:{alive:'echo'}},
+   {who:'',t:'통로 끝. 훈장 달린 코트를 입은 남자가 총을 겨누고 서 있다.',loc:'레드 스타 · 지하 4층',f:0},
+   {who:REN,tag:'레드 스타 장교',t:'네 번호를 매긴 건 나야, K-17. …기억 안 나겠지.'},
+   {who:KAIN,tag:K,t:'그래서.',f:2},
+   {who:REN,tag:'레드 스타 장교',t:'사과는 안 해. 그땐 그게 과학이라고 믿었으니까.'},
+   {who:KAIN,tag:K,t:'지금은.',f:2},
+   {who:REN,tag:'레드 스타 장교',t:'…지금은 네가 그 서류를 읽길 바라. 내가 못 태운 것들을.'},
+   {who:KAIN,tag:K,t:'항구 지하에서 녹음 들었어.',f:1,iff:['tape','y']},
+   {who:REN,tag:'레드 스타 장교',t:'…그걸 들었구나. 부끄럽네. 그럼 얘기 빠르겠다.',iff:['tape','y']},
+   {who:REN,tag:'레드 스타 장교',t:'숲에 있던 그 녀석, 우리가 회수해 갔다. 아직 살아 있어. 저 아래서.',iff:['pred','left']},
+   {who:KAIN,tag:K,t:'(쏴 줬어야 했다.)',f:3,iff:['pred','left']},
+   {choices:[
+     {l:'총을 내리고 듣는다',h:'',d:{hum:1,aw:2},flag:{ren:'help'},next:[
+       {who:REN,tag:'레드 스타 장교',t:'0번은 저 아래 있다. 사령관님은 너랑 0번을 합쳐서 "완성"시키려고 해.'},
+       {who:REN,tag:'레드 스타 장교',t:'가져가.'},
+       {who:'',t:'서류철 하나. 모서리가 불에 그을려 있다.',f:0,doc:{h:'K-17 — 정체 상태 혈청 가능성',no:'극비',rows:[['대상','K-17'],['혈중 항체','변이 억제 반응 확인'],['혈청화','이론상 가능'],['사령부 결정','무기화 우선']],note:'이 피는 무기가 아니라 약이 될 수 있다.\n— 렌 (수기 메모)',stamp:'극비'}},
+       {who:REN,tag:'레드 스타 장교',t:'…살아라, K-17. 아니, 이름이 있었지. 미안하다. 그것도 기억 못 해서.'}]},
+     {l:'먼저 쏜다',h:'',d:{},flag:{ren:'dead'},next:[
+       {who:'',t:'탕. 렌이 벽에 기대 주저앉는다.',f:2,fx:'flash',s:'shot'},
+       {who:REN,tag:'레드 스타 장교',t:'…그래. 그것도 이해해. 나라도 그랬을 거다.'}]}
+   ]},
+   {amb:'boss',who:'',t:'지휘실 앞. 두꺼운 방탄 유리 너머에 사람이 서 있다. 처음 보는 얼굴이다. 목소리는 안다.',loc:'레드 스타 · 지휘실'},
+   {who:RS,tag:'사령관',t:'드디어 얼굴을 보는군. 반갑다, K-17.'},
+   {who:RS,tag:'사령관',t:'네가 깨부수고 나온 그 격리실, 내가 만든 거야.\n넌 실패작이 아니야. 미완성품이지. 돌아와서 완성되는 게 어때?'},
+   {who:KAIN,tag:K,t:'…완성되면 뭐가 되는데.',f:2},
+   {who:RS,tag:'사령관',t:'저 아래 있는 것.'},
+   {who:'',t:'사방에서 문이 열린다. 방탄 장비를 두른 감염자들이 쏟아져 나온다.',fx:'shake',s:'alarm'},
+   {choices:[
+     {l:'레오에게 터렛을 맡긴다',h:'환경',d:{ctl:1},if:{alive:'leo'},next:[
+       {who:LEO,tag:'정비병',t:'터렛은 나한테 맡겨! 삼십 초만 버텨! 이번엔 진짜 삼십 초야!'},
+       {who:'',t:'천장 터렛이 돌아서 감염자들을 쓸어 버린다.',f:1,fx:'flash',s:'shot'},
+       {who:LEO,tag:'정비병',t:'봤지?! 이번엔 봤지?!'}]},
+     {l:'엄폐하며 하나씩 뚫는다',h:'느림 — 감염도 ↑',d:{inf:5,ctl:1},next:[
+       {who:'',t:'기둥에서 기둥으로. 탄창 하나를 다 쓴다.',f:2,s:'shot'}]},
+     {l:'피가 끓게 내버려 둔다',h:'폭주',d:{inf:13,ctl:-2},next:[
+       {who:'속삭임',tag:'',t:'놓아버려. 아프지 않아.',f:3},
+       {who:'',t:'세상이 느려진다. 놈들이 너무 느리다.',f:2,fx:'blood',s:'wet'},
+       {who:'',t:'정신을 차리니 주변에 서 있는 게 아무것도 없다.',f:3,fx:'blood'}]}
+   ]},
+   {who:RS,tag:'사령관',t:'좋아. 그 정도면 됐다. 내려가 봐라.'},
+   {who:'',t:'발밑 바닥이 꺼진다.',fx:'shake',s:'slam'},
+   {amb:'host',who:'',t:'모체실. 방 전체가 숨을 쉰다. 벽을 타고 혈관이 뻗어 있다.',bg:'boss',loc:'레드 스타 · 모체실',f:0},
+   {who:'',t:'한가운데 거대한 덩어리. 표면에 반쯤 사람 얼굴들이 떠올랐다가 가라앉는다.',fx:'shake'},
+   {who:KAIN,tag:K,t:'…이게, 나였어.',f:0},
+   {who:'0번 숙주',tag:'',t:'형제.'},
+   {who:'',t:'촉수가 바닥을 쓸어 온다.',fx:'blood',s:'wet'},
+   {choices:[
+     {l:'피를 피해 핵을 노린다',h:'절제',d:{inf:5,ctl:1},next:[
+       {who:'',t:'촉수 사이로 굴러 들어간다. 핵 바로 앞까지.',f:2,fx:'shake'}]},
+     {l:'폭주해서 찢고 들어간다',h:'폭주 — 감염도 급상승',d:{inf:13,ctl:-2},next:[
+       {who:'',t:'촉수를 맨손으로 뜯어낸다. 어디까지가 내 팔이고 어디부터 저건지 모르겠다.',f:2,fx:'blood',s:'wet'}]}
+   ]},
+   {go:'e_host',if:{ge:{inf:85}}},
+   {who:'',t:'핵이 열린다. 안에 얼굴 하나. 눈 밑에 나랑 똑같은 붉은 줄이 있다.',f:0},
+   {who:'0번 숙주',tag:'',t:'이리 와. 혼자 있지 마. 같이 있자.'},
+   {who:'',t:'옆에 아무도 없다. 다들 어디 갔지.',if:{lt:{alive:1}},f:3},
+   {who:LEO,tag:'정비병',t:'카인! 듣지 마, 그거! 넌 우리 쪽이야!',if:{alive:'leo'}},
+   {who:ECHO,tag:'통신병',t:'카인, 돌아와요! 아직 사람이잖아요…!',if:{alive:'echo'}},
+   {who:KAIN,tag:K,t:'…난 아직, 되다 만 거야. 그럼 — 어느 쪽으로든 내가 정한다.',f:2},
+   {choices:[
+     {l:'내 피를 치료 샘플로 남긴다',h:'',d:{},if:{ge:{aw:6,ctl:2,hum:2,alive:1}},go:'e_legacy',lock:1,next:[]},
+     {l:'억제제와 폭약을 전부 쏟아붓는다',h:'',d:{},if:{ge:{aw:3,ctl:0}},go:'e_burn',lock:1,next:[]},
+     {l:'등의 케이블을 거꾸로 꽂아 멈춘다',h:'',d:{},if:{ge:{aw:2}},go:'e_incomplete',lock:1,next:[]},
+     {l:'손을 잡는다',h:'',d:{},go:'e_host',lock:1,next:[]},
+     {l:'등을 돌린다',h:'',d:{},go:'e_remnant',lock:1,next:[]}
+   ]}
+ ]},
+ /* ═════ 엔딩 ═════ */
+ {id:'e_burn',type:'cine',act:'ENDING',loc:'완전 연소',amb:'lab',next:'fin',cards:[
+   {k:'narr',t:'억제제를 전부 핵에 꽂는다. 남은 폭약도.',fx:'inject',s:'amp'},
+   {k:'narr',t:'흉터선이 눈부시게 붉게 탄다.',fx:'alarm'},
+   {k:'vo',t:'되다 만 것도… 쓸모가 있더라.\n불씨로는.',fx:'alarm'},
+   {k:'narr',t:'하얗게.',fx:'break',s:'slam'},
+   {k:'narr',t:'그날 이후, 지도 위 붉은 점이 하나씩 꺼져 갔다.',fx:'map'},
+   {k:'narr',t:'레오는 정비고 벽에 리볼버 하나를 걸어 뒀다.\n아무도 못 만지게. 가끔 그 앞에서 혼자 카드를 친다.',fx:'hublight',if:{alive:'leo'}},
+   {k:'narr',t:'에코는 아직도 밤마다 23번 주파수를 연다.\n"카인, 들려요? 오늘은 하늘이 파래요."',fx:'radio',if:{alive:'echo'}},
+   {k:'spk',t:'> K-17 — 카인 렌더. 사망.\n> 사인: 본인 선택.\n> …살릴 수 있는 자였다.\n— 한나 보스',fx:'log',if:{alive:'hanna'}},
+   {k:'narr',t:'그를 기억하는 사람은 남지 않았다.',fx:'',if:{lt:{alive:1}}},
+   {k:'cap',t:'기원은 그와 함께 탔다. 세계는 천천히, 숨을 되찾는다.',fx:''},
+   {k:'cap',t:'ENDING — 완전 연소',fx:'',dur:4200}
+ ]},
+ {id:'e_incomplete',type:'cine',act:'ENDING',loc:'불완전체',amb:'title',next:'fin',cards:[
+   {k:'narr',t:'등의 케이블을 뽑아 0번에게 꽂는다. 거꾸로.',fx:'cable',s:'slam'},
+   {k:'narr',t:'심장 소리 두 개가 엉켰다가, 하나씩 느려진다.\n사람의 맥박이 된다.',fx:'inject'},
+   {k:'narr',t:'0번이 움직임을 멈춘다.\n죽은 건 아니다. 그냥 멈췄다.',fx:'lamp'},
+   {k:'vo',t:'난 아직 반쯤 괴물이다.\n…그래서 저것도 반쯤 사람으로 돌릴 수 있었다.',fx:''},
+   {k:'narr',t:'눈의 붉은빛이 회색으로 가라앉는다. 완전히 꺼지진 않는다.',fx:'glass'},
+   {k:'narr',t:'레오가 등 포트에 테이프를 감아 준다. "이제 좀 사람 같네. 좀."',fx:'hublight',if:{alive:'leo'}},
+   {k:'narr',t:'한나는 매일 아침 수치를 잰다. 기록장엔 이제 번호 대신 이름을 쓴다.',fx:'hublight',if:{alive:'hanna'}},
+   {k:'narr',t:'에코는 23번 주파수를 닫았다.\n찾던 사람 대신, 옆에 사람이 생겨서.',fx:'radio',if:{alive:'echo'}},
+   {k:'cap',t:'완치가 아니다. 유예다. 그러나 유예면 충분한 날도 있다.',fx:''},
+   {k:'cap',t:'ENDING — 불완전체',fx:'',dur:4200}
+ ]},
+ {id:'e_host',type:'cine',act:'ENDING',loc:'숙주',amb:'lab',next:'fin',cards:[
+   {k:'narr',t:'더는 못 버티겠다. 몸이 먼저 걸어간다.',fx:'alarm',if:{ge:{inf:85}}},
+   {k:'narr',t:'"형제"의 손을 잡는다. 따뜻하다. 오랜만에.',fx:'splat'},
+   {k:'narr',t:'흉터선이 얼굴 전체로 번진다.',fx:'splat',s:'wet'},
+   {k:'spk',t:'"완성… 됐다."',fx:'alarm'},
+   {k:'narr',t:'유리 너머에서 사령관이 천천히 박수를 친다.\n"드디어. 완성됐군."',fx:'lamp'},
+   {k:'spk',t:'"카인? …거기 있어? 카인…?"',fx:'radio',if:{alive:'echo'}},
+   {k:'narr',t:'멀리 노르드 쪽 불빛이 하나씩 꺼진다.',fx:'hublight'},
+   {k:'cap',t:'미완성품은 마침내 완성되었다. 세계가 치를 대가로.',fx:''},
+   {k:'cap',t:'ENDING — 숙주',fx:'',dur:4200}
+ ]},
+ {id:'e_remnant',type:'cine',act:'ENDING',loc:'잔존',amb:'port',next:'fin',cards:[
+   {k:'narr',t:'등을 돌린다.\n0번도, 사령관도 그대로 두고.',fx:'run'},
+   {k:'vo',t:'끝낼 자신이 없었다.\n…그래서 그냥, 하루 더 살기로 했다.',fx:''},
+   {k:'narr',t:'레오가 투덜거리면서 따라온다. "결국 이렇게 될 줄 알았어. 그래도 살았잖아."',fx:'sky',if:{alive:'leo'}},
+   {k:'narr',t:'에코는 무전기를 켠 채 걷는다. 혹시 몰라서. 혹시 누가 대답할지 몰라서.',fx:'radio',if:{alive:'echo'}},
+   {k:'narr',t:'한나는 남은 억제제를 센다. 세 개.\n"…아껴 쓰자. 같이."',fx:'',if:{alive:'hanna'}},
+   {k:'narr',t:'감염 지대는 계속 넓어지고 있다.',fx:'map'},
+   {k:'cap',t:'아무것도 끝나지 않았다. 그가 살아 있다는 것만 빼고.',fx:''},
+   {k:'cap',t:'ENDING — 잔존',fx:'',dur:4200}
+ ]},
+ {id:'e_legacy',type:'cine',act:'ENDING',loc:'계승',amb:'title',next:'fin',cards:[
+   {k:'narr',t:'케이블을 거꾸로 꽂아 0번을 멈춘다.\n그리고 무릎이 꺾인다.',fx:'cable',s:'slam'},
+   {k:'narr',t:'블랙박스 기록. 항구 지하 서류. 렌이 준 서류철.\n전부 한 방향을 가리키고 있었다.',fx:'log'},
+   {k:'spk',t:'"네 피가… 열쇠야. 움직이지 마. 제발 움직이지 마, 카인."',fx:'surgery',if:{alive:'hanna'}},
+   {k:'narr',t:'떨리는 손이 팔에 바늘을 꽂는다.\n의사는 아니지만, 한나가 하는 걸 백 번은 봤다.',fx:'surgery',if:{dead:'hanna'}},
+   {k:'vo',t:'처음으로, 내 안의 괴물이 쓸모가 있었다.',fx:''},
+   {k:'vo',t:'내 번호로… 끝내지 마.\n너희 이름으로… 이어.',fx:''},
+   {k:'cap',t:'시간이 지났다',fx:''},
+   {k:'narr',t:'새 격리 구역 문 앞에 명패 하나가 걸린다.',fx:'hublight'},
+   {k:'big',t:'K-17\n카인 렌더',fx:'hublight',dur:4600},
+   {k:'cap',t:'불완전체는 실패가 아니었다. 다음을 위한 첫 코드였다.',fx:''},
+   {k:'cap',t:'HIDDEN ENDING — 계승',fx:'',dur:4200}
+ ]},
+ {id:'fin',type:'cine',act:'END',loc:'',amb:'title',cards:[
+   {k:'cap',t:'최종 감염도 {inf}%',fx:'',dur:3200},
+   {k:'big',t:'CODE :\nTHE INCOMPLETE',fx:'',dur:5000}
+ ]}
+];
+
+/* ───────── 저장소 · 설정 ───────── */
+const mem={};
+const store={
+  get(k){try{const r=localStorage.getItem(k);if(r!=null)return JSON.parse(r)}catch(e){}return mem[k]??null},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+  del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
+};
+const SLOTS=3, slotKey=n=>'cti.slot.'+n;
+const CFG=Object.assign({master:80,amb:60,sfx:70,heart:70,speed:1,auto:false,fx:true},store.get('cti.settings')||{});
+const saveCfg=()=>{store.set('cti.settings',CFG);applyCfg()};
+function applyCfg(){stage.classList.toggle('lowfx',!CFG.fx);applyVol()}
+
+/* ───────── 소리 (합성음 — §28 심장음 메트로놈) ───────── */
+const A={ctx:null};
+function audioInit(){
+  if(A.ctx){if(A.ctx.state==='suspended')A.ctx.resume();return}
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  try{
+    const c=A.ctx=new C();
+    A.master=c.createGain();A.master.connect(c.destination);
+    ['amb','sfx','heart'].forEach(b=>{A[b]=c.createGain();A[b].connect(A.master)});
+    const f=A.droneF=c.createBiquadFilter();f.type='lowpass';f.frequency.value=150;
+    const g=A.droneG=c.createGain();g.gain.value=.0001;f.connect(g);g.connect(A.amb);
+    A.mus=c.createGain();A.mus.gain.value=.0001;A.mus.connect(A.amb);A.musIn=c.createGain();A.musIn.gain.value=1;A.musIn.connect(A.mus);
+    A.dly=c.createDelay(1);A.dly.delayTime.value=.37;const fb=c.createGain();fb.gain.value=.38;const dl=c.createBiquadFilter();dl.type='lowpass';dl.frequency.value=2200;
+    A.dly.connect(dl);dl.connect(fb);fb.connect(A.dly);dl.connect(A.mus);
+    [41,41.7,61.6].forEach(hz=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=hz;o.connect(f);o.start()});
+    const buf=A.nbuf=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const n=c.createBufferSource();n.buffer=buf;n.loop=true;
+    const nf=A.noiseF=c.createBiquadFilter();nf.type='bandpass';nf.frequency.value=300;nf.Q.value=.7;
+    const ng=A.noiseG=c.createGain();ng.gain.value=.05;n.connect(nf);nf.connect(ng);ng.connect(A.amb);n.start();
+    const t=c.createOscillator();t.frequency.value=6200;A.tin=c.createGain();A.tin.gain.value=0;t.connect(A.tin);A.tin.connect(A.heart);t.start();
+    applyVol();setAmb(A.want||'title');beatLoop();M.timer=setInterval(mTick,50);
+  }catch(e){A.ctx=null}
+}
+function applyVol(){
+  if(!A.ctx)return;const m=CFG.master/100;
+  A.master.gain.value=m;A.amb.gain.value=CFG.amb/100;A.sfx.gain.value=CFG.sfx/100;A.heart.gain.value=CFG.heart/100;
+}
+/* ───────── 배경 음악 (장면별 스릴러 BGM, 실시간 합성) ─────────
+   곡마다: 드론(저음 지속음) · 패드(화음) · 펄스(반복 리듬) · 효과(종·삐걱임·물방울 등)를 다르게 조합한다. */
+const TR={
+ none:{bpm:60,drone:0,dF:100,nz:[0,200]},
+ title:{bpm:54,root:110,sc:[0,2,3,7,8],drone:.08,dF:130,nz:[.02,300],pad:[0,7,15],padW:'triangle',padV:.04,bell:.4,bellO:4},
+ op:{bpm:88,root:98,sc:[0,1,3,7,8],drone:.16,dF:230,nz:[.03,900],pad:[0,1,13],padW:'sawtooth',padV:.022,padF:900,tick:1,stab:.3},
+ lab:{bpm:104,root:92.5,sc:[0,1,3,5,7],drone:.1,dF:170,nz:[.05,1600],pulse:[0,0,1,0,0,0,3,0],pulseW:'sawtooth',pulseO:1,pulseV:.05,pulseF:850,beep:.12},
+ hub:{bpm:66,root:130.8,sc:[0,3,5,7,10],drone:.04,dF:110,nz:[.025,240],pad:[0,3,10],padW:'triangle',padV:.035,pluck:.4},
+ port:{bpm:70,root:73.4,sc:[0,1,3,6,7],drone:.18,dF:125,nz:[.09,520],sub:[0,10],creak:.35},
+ forest:{bpm:60,root:146.8,sc:[0,1,5,6,11],drone:0,dF:100,nz:[.035,2400],shimmer:.45,rustle:.45},
+ hunt:{bpm:84,root:146.8,sc:[0,1,5,6],drone:.07,dF:160,nz:[.05,2400],shimmer:.25,rustle:.6,irr:.3,tick:1},
+ deep:{bpm:64,root:82.4,sc:[0,2,3,7,8],drone:.12,dF:105,nz:[.07,340],pad:[0,7,14],padW:'sine',padV:.05,wob:1,drip:.45},
+ boss:{bpm:124,root:82.4,sc:[0,1,3,6,7],drone:.18,dF:320,nz:[.06,900],pulse:[0,0,0,12,0,0,1,0],pulseW:'square',pulseO:0,pulseV:.045,pulseF:620,taiko:[0,6,8,14],stab:.55},
+ host:{bpm:56,root:73.4,sc:[0,1,3,6,7],drone:.2,dF:260,nz:[.05,400],choir:[0,1,7,13],sub:[0]},
+ legacy:{bpm:62,root:130.8,sc:[0,2,4,7,9],drone:.02,dF:120,nz:[.01,200],pad:[0,4,7],padW:'triangle',padV:.04,melody:[0,2,4,7,4,2,0,-1,2,4,5,4,2,0,-1,-1]}
+};
+const BGM={op1:'op',pro:'lab',op2:'op',hub1:'hub',port:'port',boss:'boss',hub2:'hub',t_forest:'forest',forest:'forest',t_deep:'deep',deep:'deep',mid:'hub',t_hub3:'hub',hub3:'hub',t_rs:'lab',rs:'lab',e_burn:'boss',e_incomplete:'hub',e_host:'host',e_remnant:'forest',e_legacy:'legacy',fin:'title'};
+const M={tr:TR.none,k:'none',step:0,next:0,mel:0,timer:null};
+const st=(r,s)=>r*Math.pow(2,s/12);
+function mNote(f,t,dur,o={}){
+  const c=A.ctx,os=c.createOscillator(),g=c.createGain();let last=os;
+  os.type=o.w||'sine';os.frequency.setValueAtTime(f,t);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t+dur);if(o.det)os.detune.value=o.det;
+  os.connect(g);last=g;
+  if(o.lp){const fl=c.createBiquadFilter();fl.type=o.ft||'lowpass';fl.frequency.value=o.lp;fl.Q.value=o.q||.8;g.connect(fl);last=fl;
+    if(o.wob){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.25;lg.gain.value=o.lp*.5;l.connect(lg);lg.connect(fl.frequency);l.start(t);l.stop(t+dur+.1)}}
+  let out=last;if(c.createStereoPanner&&o.pan){const p=c.createStereoPanner();p.pan.value=o.pan;last.connect(p);out=p}
+  const v=o.v||.05,a=o.a||.01;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+Math.max(a,dur-(o.r||.05)));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  out.connect(A.musIn);if(o.send!==false)out.connect(A.dly);
+  os.start(t);os.stop(t+dur+.05);
+}
+function mNoise(t,dur,v,type,f,q,pan,f2){
+  const c=A.ctx,n=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();
+  n.buffer=A.nbuf;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q||1;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  n.connect(fl);fl.connect(g);let out=g;if(c.createStereoPanner&&pan){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);out=p}
+  out.connect(A.musIn);n.start(t,Math.random()*1.5);n.stop(t+dur+.02);
+}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function mStep(i,t){
+  const T=M.tr;if(!T.root)return;
+  const b=i%16,bar=Math.floor(i/16),sx=60/T.bpm/4,R=T.root,P=()=>(Math.random()*2-1)*.8;
+  if(T.pad&&b===0&&bar%2===0)T.pad.forEach((s,k)=>{[-7,7].forEach(d=>mNote(st(R,s),t,sx*32,{w:T.padW,v:T.padV,a:sx*8,r:sx*8,det:d+k*2,lp:T.padF||1400,wob:T.wob}))});
+  if(T.pulse&&b%2===0){const s=T.pulse[(b/2)%8];mNote(st(R*Math.pow(2,T.pulseO),s),t,sx*1.6,{w:T.pulseW,v:T.pulseV*(b%8===0?1.3:1),lp:T.pulseF,q:4,send:false})}
+  if(T.tick)mNoise(t,.02,b%4===0?.05:.02,'highpass',7000,.7);
+  if(T.bell&&b%4===0&&Math.random()<T.bell)mNote(st(R*Math.pow(2,T.bellO-2),rnd(T.sc)),t,2.6,{v:.045,r:2.4,pan:P()});
+  if(T.pluck&&b%4===0&&Math.random()<T.pluck)mNote(st(R*2,rnd(T.sc)),t,1.2,{w:'triangle',v:.05,r:1.1,lp:1800,pan:P()});
+  if(T.sub&&T.sub.includes(b))mNote(R/2,t,.9,{v:.22,r:.8,f2:R/2.4,send:false});
+  if(T.taiko&&T.taiko.includes(b)){mNote(R*.75,t,.35,{v:.3,f2:R*.4,send:false});mNoise(t,.12,.18,'lowpass',400,.7)}
+  if(T.stab&&b===0&&Math.random()<T.stab)[0,1,6].forEach(s=>mNote(st(R*2,s),t,sx*6,{w:'sawtooth',v:.03,lp:1300,r:sx*4}));
+  if(T.creak&&b%8===0&&Math.random()<T.creak){const f=600+Math.random()*900;mNoise(t,.9,.05,'bandpass',f,18,P(),f*(Math.random()<.5?.7:1.3))}
+  if(T.shimmer&&b%4===0&&Math.random()<T.shimmer)mNote(st(R*4,rnd(T.sc)),t,3,{v:.018,a:1,r:1.8,pan:P()});
+  if(T.rustle&&Math.random()<T.rustle/16)mNoise(t,.25+Math.random()*.4,.05,'bandpass',2500+Math.random()*2500,.8,P());
+  if(T.irr&&Math.random()<T.irr/16)mNote(R/2,t,.5,{v:.2,f2:R/3,send:false});
+  if(T.drip&&b%2===0&&Math.random()<T.drip/8)mNote(1500+Math.random()*900,t,.18,{v:.05,f2:700,r:.15,pan:P()});
+  if(T.beep&&b===0&&Math.random()<T.beep){mNote(1760,t,.08,{w:'square',v:.012});mNote(1760,t+.16,.08,{w:'square',v:.012})}
+  if(T.choir&&b===0&&bar%2===0)T.choir.forEach(s=>{[-9,9].forEach(d=>{[820,1180].forEach(fq=>mNote(st(R*2,s),t,sx*34,{w:'sawtooth',v:.012,a:sx*10,r:sx*10,det:d,lp:fq,ft:'bandpass',q:6}))})});
+  if(T.melody&&b%4===0){const s=T.melody[M.mel++%T.melody.length];if(s>=0)mNote(st(R*2,T.sc[s%T.sc.length]+12*Math.floor(s/T.sc.length)),t,1.6,{v:.05,r:1.4,w:'triangle'})}
+}
+function mTick(){
+  if(!A.ctx)return;const c=A.ctx;
+  if(M.next<c.currentTime)M.next=c.currentTime+.05;
+  while(M.next<c.currentTime+.2){mStep(M.step,M.next);M.next+=60/(M.tr.bpm||60)/4;M.step++}
+}
+function setAmb(k){
+  if(!TR[k])k={title:'title',lab:'lab',port:'port'}[k]||'title';
+  A.want=k;if(!A.ctx||M.k===k)return;
+  const c=A.ctx,t=c.currentTime,T=TR[k];
+  A.mus.gain.cancelScheduledValues(t);A.mus.gain.setTargetAtTime(.0001,t,.25);
+  setTimeout(()=>{if(A.want!==k)return;M.tr=T;M.k=k;M.step=0;M.mel=0;const t2=c.currentTime;A.mus.gain.setTargetAtTime(1,t2,.6)},900);
+  A.droneF.frequency.setTargetAtTime(T.dF,t,1);A.droneG.gain.setTargetAtTime(T.drone,t,1.2);
+  A.noiseG.gain.setTargetAtTime(T.nz[0],t,1);A.noiseF.frequency.setTargetAtTime(T.nz[1],t,1);
+}
+function tone(f,dur,vol=.08,type='sine',at=0,f2){
+  if(!A.ctx)return;const c=A.ctx,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(A.sfx);o.start(t);o.stop(t+dur+.02);
+}
+function noise(dur,freq,vol=.2,at=0,type='lowpass'){
+  if(!A.ctx)return;const c=A.ctx,t=c.currentTime+at,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  n.buffer=A.nbuf;f.type=type;f.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  n.connect(f);f.connect(g);g.connect(A.sfx);n.start(t,Math.random());n.stop(t+dur+.02);
+}
+function sfx(k){
+  if(!A.ctx)return;
+  ({tick:()=>tone(1150,.02,.018,'square'),
+    ui:()=>tone(520,.06,.05),
+    ok:()=>{tone(440,.08,.06);tone(660,.12,.06,'sine',.07)},
+    no:()=>tone(140,.16,.07,'square'),
+    save:()=>{tone(880,.09,.05);tone(1320,.18,.05,'sine',.09)},
+    amp:()=>{noise(.3,2600,.12,0,'highpass');tone(420,.9,.09,'sine',.1,110)},
+    alarm:()=>{for(let i=0;i<4;i++){tone(780,.2,.05,'square',i*.45);tone(600,.2,.05,'square',i*.45+.22)}},
+    splat:()=>noise(.22,900,.3,0,'bandpass'),
+    paper:()=>{paperSfx()},
+    breath:()=>{breathSfx()},
+    cable:()=>{cableSfx()},
+    rip:()=>{ripSfx()},
+    implant:()=>{implantSfx()},
+    gtap:()=>{glassTap()},
+    squeak:()=>{glassSqueak()},
+    gsplat:()=>{noise(.22,900,.3,0,'bandpass');glassTap(.02,.6)},
+    crack:()=>{crackSfx();setTimeout(()=>{if(mode==='cine')crackSfx()},1500)},
+    shatter:()=>{shatterSfx()},
+    crunch:()=>{crunchSfx()},
+    drag:()=>{for(let i=0;i<5;i++)noise(.22,320+i*40,.22,i*.2,'bandpass');tone(140,1,.02,'sawtooth',0,90)},
+    slam:()=>{noise(.5,260,.7);tone(70,.4,.3,'sine',0,38)},
+    shot:()=>{noise(.18,1800,.6,0,'highpass');noise(.5,400,.5);tone(110,.25,.3,'sine',0,40)},
+    hiss:()=>noise(1.3,3000,.16,0,'highpass'),
+    knock:()=>{for(let i=0;i<3;i++){noise(.12,220,.5,i*.28);tone(80,.14,.25,'sine',i*.28,50)}},
+    wet:()=>{noise(.3,700,.35,0,'bandpass');tone(90,.2,.2,'sine',0,50)}
+  })[k]?.();
+}
+
+/* 질감 있는 효과음 */
+function nz(at,dur,vol,type,f,q,f2){ // 필터 노이즈 한 번
+  const c=A.ctx,t=c.currentTime+at,n=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();
+  n.buffer=A.nbuf;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.004,dur/3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  n.connect(fl);fl.connect(g);g.connect(A.sfx);n.start(t,Math.random()*1.5);n.stop(t+dur+.02);
+}
+function soft(at,dur,vol,f,q,f2){ // 천천히 올라왔다 사라지는 부드러운 잡음 한 결
+  const c=A.ctx,t=c.currentTime+at,n=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();
+  n.buffer=A.nbuf;fl.type='bandpass';fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+dur*.4);g.gain.linearRampToValueAtTime(.0001,t+dur);
+  n.connect(fl);fl.connect(g);g.connect(A.sfx);n.start(t,Math.random()*1.5);n.stop(t+dur+.02);
+}
+function paperSfx(){ // 사부작: 구겨진 종이를 조심스럽게 펴는 소리 (부드러운 결 몇 개 + 아주 작은 바삭임)
+  if(!A.ctx)return;
+  let t=0;for(let i=0;i<7;i++){t+=.05+Math.random()*.08;soft(t,.07+Math.random()*.08,.05+Math.random()*.04,1600+Math.random()*1400,.9)}
+  for(let i=0;i<6;i++)nz(.05+Math.random()*.55,.012,.015,'bandpass',3000+Math.random()*1500,1.2);
+  soft(.7,.38,.07,1100,.8,2400);soft(1.02,.3,.05,1500,.8,2800);
+}
+function breathSfx(){ // 숨 들이켜는 소리: 부드러운 바람 잡음이 위로 솟는다
+  if(!A.ctx)return;
+  nz(0,.85,.32,'bandpass',500,.8,1700);nz(.05,.7,.12,'bandpass',1400,1.2,2600);
+}
+function cableSfx(){ // 굵은 케이블이 쓸리는 소리 + 커넥터 금속 딸깍
+  if(!A.ctx)return;
+  for(let i=0;i<4;i++)nz(i*.09,.18,.22,'bandpass',260+Math.random()*120,1.5);
+  nz(.3,.5,.14,'lowpass',420,.7);clink(.38,.7);clink(.47,.5);clink(.6,.4);
+}
+function clink(at,v=1){ // 작은 금속 부품끼리 부딪히는 딸깍 (배음이 어긋난 짧은 울림)
+  const f=1400+Math.random()*1800;[1,2.76,5.4].forEach((m,i)=>tone(f*m,.05+.04/(i+1),.03*v/(i+1),'sine',at));
+  nz(at,.008,.12*v,'highpass',4000,.7);
+}
+function ripSfx(){ // 잡아뜯기: 커넥터가 덜그럭 → 래칫 잘그락 → 잠금쇠가 버티며 끼익 → 쿵
+  if(!A.ctx)return;
+  let t=0;for(let i=0;i<14;i++){t+=.03+Math.random()*.05;clink(t,.6+Math.random()*.6)}
+  for(let i=0;i<9;i++){nz(.55+i*.045,.012,.22,'bandpass',1800,3);tone(620,.02,.04,'square',.55+i*.045)}
+  tone(190,.9,.035,'sawtooth',.6,260);nz(.6,.9,.1,'bandpass',900,9,1400);
+  nz(1.05,.25,.5,'lowpass',300,.8);tone(75,.3,.25,'sine',1.05,45);clink(1.1,1.2);clink(1.18,.8);
+}
+function implantSfx(){ // 오프닝 이식: 드릴 윙 → 척추마다 뼈가 갈리고 질척하게 박힌다
+  if(!A.ctx)return;
+  tone(380,2.6,.025,'sawtooth',0,620);tone(395,2.6,.02,'sawtooth',0,640);nz(0,2.6,.05,'bandpass',2400,6,3200);
+  for(let i=0;i<5;i++){const t=.35+i*.45;
+    nz(t,.1,.35,'lowpass',500,1);tone(90,.18,.22,'sine',t,45);
+    for(let j=0;j<6;j++)nz(t+.02+j*.012,.01,.14,'bandpass',1200+Math.random()*1500,2);
+    nz(t+.06,.25,.16,'bandpass',600,3,240)}
+  tone(55,1.4,.06,'sawtooth',.2,48);
+}
+function glassTap(at=0,v=1){ // 유리를 톡: 맑고 짧은 울림
+  if(!A.ctx)return;[2900,4350,6800].forEach((f,i)=>tone(f,.4/(i+1),.035*v/(i+1),'sine',at));nz(at,.006,.1*v,'highpass',5000,.7);
+}
+function glassSqueak(){ // 유리에 손바닥이 끌리는 끼익
+  if(!A.ctx)return;tone(760,.7,.025,'sine',0,980);tone(1520,.7,.012,'sine',0,1960);nz(0,.7,.05,'bandpass',1100,8,1500);glassTap(.05,.3);
+}
+function crackSfx(){ // 쾅 + 유리에 금이 쩍 가는 소리
+  if(!A.ctx)return;
+  noise(.5,260,.7);tone(70,.4,.3,'sine',0,38);
+  nz(.04,.015,.5,'highpass',3500,.7);
+  for(let i=0;i<8;i++)nz(.05+i*.02+Math.random()*.02,.01,.25,'highpass',2500+Math.random()*3000,1);
+  nz(.08,.6,.07,'bandpass',2200,10,900);[3100,4700].forEach((f,i)=>tone(f,.6,.03/(i+1),'sine',.06));
+}
+function shatterSfx(){ // 격리문 유리가 와장창 깨지고 조각이 바닥에 쏟아진다
+  if(!A.ctx)return;
+  noise(.6,260,.8);tone(60,.5,.35,'sine',0,32);nz(0,.35,.6,'highpass',2500,.6);
+  for(let i=0;i<40;i++){const t=.02+Math.pow(Math.random(),1.6)*1.6,f=2200+Math.random()*5500;tone(f,.08+Math.random()*.25,.025+Math.random()*.03,'sine',t);nz(t,.008,.1,'highpass',f,1)}
+}
+function crunchSfx(){ // 맨발 아래 유리 조각이 바스러진다
+  if(!A.ctx)return;
+  for(let k=0;k<2;k++){const b=k*.5;nz(b,.12,.2,'lowpass',400,.8);
+    for(let i=0;i<10;i++)nz(b+Math.random()*.12,.008,.18,'highpass',2500+Math.random()*3500,1);
+    tone(3500+Math.random()*2000,.12,.015,'sine',b+.03)}
+}
+function thump(t,v,f){
+  const c=A.ctx,o=c.createOscillator(),g=c.createGain();
+  o.frequency.setValueAtTime(f*1.9,t);o.frequency.exponentialRampToValueAtTime(f,t+.08);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.24);
+  o.connect(g);g.connect(A.heart);o.start(t);o.stop(t+.27);
+}
+function beatLoop(){
+  if(!A.ctx)return;
+  const p=(S&&mode!=='title')?S.inf:45,k=(Math.max(45,Math.min(85,p))-45)/40;
+  const iv=1.15-k*.72,v=.3+k*.6,t=A.ctx.currentTime+.03;
+  thump(t,v,66);thump(t+.17,v*.6,56);
+  if(p>=65)thump(t+iv*.41,v*.4,84);            // 어긋난 두 번째 심장음
+  A.tin.gain.setTargetAtTime(p>=80?.01:0,t,.4);  // 한계 근접 이명
+  setTimeout(beatLoop,iv*1000);
+}
+
+/* ───────── 진행 상태 ───────── */
+let S=null, mode='title', typing=null, autoT=null, cineT=null, cineTy=null, tickAt=Date.now();
+const alive=()=>S?Object.values(S.al||{}).filter(Boolean).length:0;
+const val=k=>k==='alive'?alive():(S[k]||0);
+function ok(o){
+  if(!o||!S)return true;
+  if(o.iff&&S.fl[o.iff[0]]!==o.iff[1])return false;
+  if(o.min&&S.inf<o.min)return false;
+  const c=o.if;if(!c)return true;
+  if(c.fl)for(const k in c.fl)if(S.fl[k]!==c.fl[k])return false;
+  if(c.nfl)for(const k in c.nfl)if(S.fl[k]===c.nfl[k])return false;
+  if(c.ge)for(const k in c.ge)if(val(k)<c.ge[k])return false;
+  if(c.lt)for(const k in c.lt)if(val(k)>=c.lt[k])return false;
+  if(c.alive&&!S.al[c.alive])return false;
+  if(c.dead&&S.al[c.dead])return false;
+  return true;
+}
+const sceneIdx=id=>SCENES.findIndex(x=>x.id===id);
+function sceneEnd(){
+  const nx=SCENES[S.sc].next,id=typeof nx==='function'?nx():nx;
+  enter(id?sceneIdx(id):S.sc+1,true);
+}
+const fill=t=>S?String(t).replace(/\{(\w+)\}/g,(m,k)=>k==='inf'?Math.round(S.inf):(S[k]??m)):t;
+const ovOn=()=>$('ov').classList.contains('on');
+function setMode(m){mode=m;stage.dataset.mode=m}
+function tick(){const n=Date.now();if(S&&mode!=='title')S.ms+=Math.min(n-tickAt,60000);tickAt=n}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+function newRun(slot){
+  S={v:1,run:Math.random().toString(36).slice(2,10),slot,sc:0,i:0,queue:[],cur:null,last:null,wd:false,inf:48,amp:0,dec:0,ms:0,log:[],face:1,fl:{},hum:0,ctl:0,aw:0,al:{hanna:1,leo:1,echo:1},bg:'',loc:'',ambK:''};
+  tickAt=Date.now();ovClose();enter(0,true);
+}
+function enter(idx,fresh){
+  clearTimeout(cineT);clearInterval(cineTy);clearTimeout(autoT);stopType();
+  const sc=SCENES[idx];if(!sc){toTitle();return}
+  S.sc=idx;S.fl=S.fl||{};S.al=S.al||{hanna:1,leo:1,echo:1};S.aw=S.aw||0;
+  if(fresh){S.i=0;S.queue=[];S.cur=null;S.last=null;S.wd=false;if(sc.init)Object.assign(S,sc.init);S.bg=sc.bg||'';S.loc=sc.loc||'';S.ambK=BGM[sc.id]||sc.amb||'title'}
+  stage.dataset.bg=S.bg??sc.bg??'';stage.toggleAttribute('data-noface',!!sc.noface);setAmb(S.ambK||BGM[sc.id]||sc.amb||'title');setMode(sc.type);
+  if(sc.type==='cine'){if(fresh&&idx>0)saveNow('auto');cineShow()}
+  else{
+    $('act').textContent=sc.act;$('place').textContent=S.loc||sc.loc;hud();face(S.face);
+    if(S.cur){if(S.cur.choices&&S.last)say(S.last,true);render(S.cur,true)}else advance();
+    if(fresh)saveNow('auto');
+  }
+}
+function toTitle(){
+  clearTimeout(cineT);clearInterval(cineTy);clearTimeout(autoT);stopType();
+  S=null;ovClose();stage.removeAttribute('data-noface');setMode('title');stage.dataset.bg='';stage.classList.remove('halluc');setAmb('title');titleMenu();
+}
+
+/* ───────── 시네마틱 ───────── */
+function cineShow(){
+  clearTimeout(cineT);
+  const sc=SCENES[S.sc];
+  while(sc.cards[S.i]&&!ok(sc.cards[S.i]))S.i++;
+  const c=sc.cards[S.i];
+  if(!c){sceneEnd();return}
+  $('cine').dataset.fx=c.fx||'';
+  const e=$('ctext'),t=fill(c.t);e.className='ctext '+c.k;e.style.animation='none';void e.offsetWidth;e.style.animation='';
+  clearInterval(cineTy);
+  if(c.k==='spk'&&CFG.fx){e.textContent='';let k=0;cineTy=setInterval(()=>{e.textContent=t.slice(0,++k);if(k%2)sfx('tick');if(k>=t.length)clearInterval(cineTy)},34)}
+  else e.textContent=t;
+  if(c.s)sfx(c.s);
+  const wait=()=>{if(ovOn()){cineT=setTimeout(wait,400);return}S.i++;cineShow()};
+  cineT=setTimeout(wait,c.dur||2600+c.t.length*95);
+}
+function cineNext(){S.i++;cineShow()}
+
+/* ───────── 대화 ───────── */
+function hud(){
+  if(!S)return;
+  const p=S.inf=Math.max(45,Math.min(85,S.inf));
+  $('pct').textContent=Math.round(p);
+  $('fill').style.width=((p-45)/40*100)+'%';
+  $('zone').textContent=p<55?'안정':p<65?'예측':p<85?'환각 · 폭주대':'한계';
+  if(p>=65&&(hud.prev??0)<65&&mode==='dlg')sfx('breath');hud.prev=p;
+  stage.classList.toggle('halluc',p>=65&&mode==='dlg');
+  stage.style.setProperty('--bpm',(2-(p-45)/40*1.5).toFixed(2)+'s');
+  $('amps').innerHTML='억제제 '+[0,1,2,3,4].map(k=>`<i class="amp ${k<S.amp?'':'used'}"></i>`).join('');
+}
+function face(f){S&&(S.face=+f);$('portrait').className='portrait f'+f}
+function stopType(){if(typing){clearInterval(typing);typing=null}}
+function say(n,instant){
+  $('choices').classList.remove('on');
+  const isK=n.who===KAIN;
+  if(n.f!=null)face(n.f);
+  $('portrait').classList.toggle('dim',!isK&&n.who!=='');
+  $('name').style.display=n.who?'block':'none';
+  $('name').innerHTML=n.who+(n.tag?`<small>${n.tag}</small>`:'');
+  const el=$('text'),t=fill(n.t);el.className='text'+(n.who?'':' narr');el.textContent='';
+  stopType();clearTimeout(autoT);
+  const d=[46,28,13,0][CFG.speed];
+  const done=()=>{stopType();el.textContent=t;
+    if(CFG.auto&&!(S.cur&&S.cur.wait&&!S.wd))autoT=setTimeout(()=>{if(!ovOn()&&mode==='dlg')advance()},1000+t.length*55)};
+  if(instant||!d)done();
+  else{let k=0;typing=setInterval(()=>{el.textContent=t.slice(0,++k);if(k%2)sfx('tick');if(k>=t.length)done()},d)}
+  $('next').style.display=(n.wait&&!S.wd)?'none':'block';
+}
+function choose(n){
+  $('next').style.display='none';clearTimeout(autoT);
+  const box=$('choices');box.innerHTML='';
+  const list=n.choices.filter(ok);
+  if(S.inf>=65)list.push({l:'전부 죽여라',h:'■■■',fake:1});
+  list.forEach(c=>{
+    const b=document.createElement('button');b.className='ch'+(c.fake?' fake':'');
+    b.innerHTML=`<span>${c.l}</span><em>${c.h}</em>`;
+    if(c.need&&Object.keys(c.need).some(k=>S[k]<c.need[k]))b.disabled=true;
+    b.onclick=e=>{e.stopPropagation();
+      if(c.fake){sfx('no');b.remove();return}
+      sfx('ok');for(const k in c.d)S[k]=(S[k]||0)+c.d[k];if(c.flag)Object.assign(S.fl,c.flag);if(c.kill)S.al[c.kill]=0;hud();
+      if(c.lock)S.dec++;
+      S.log.push({who:'▶',t:c.l});
+      S.queue=JSON.parse(JSON.stringify(c.next||[]));if(c.go)S.queue.push({go:c.go});S.cur=null;advance();
+      if(c.lock)saveNow('lock')};
+    box.appendChild(b)});
+  box.classList.add('on');
+}
+function render(n,instant){
+  document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
+  if(n.hl&&!(n.wait&&S.wd))$(n.hl)?.classList.add('hl');
+  const pp=$('paper'),d=n.doc;pp.classList.toggle('on',!!d);
+  if(d){pp.innerHTML=`<h4>${esc(d.h)}</h4><div class="no">문서 번호 ${esc(d.no)}</div><table>${d.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>${d.note?`<div class="note">${esc(d.note)}</div>`:''}${d.stamp?`<div class="stamp">${esc(d.stamp)}</div>`:''}`;if(!instant)sfx('paper')}
+  const h=$('hint');h.classList.toggle('on',!!n.hint&&!d);h.innerHTML=n.hint?'<b>안내</b>'+n.hint:'';
+  if(!instant){if(n.s)sfx(n.s);if(n.fx){stage.dataset.fx=n.fx;clearTimeout(render.t);render.t=setTimeout(()=>delete stage.dataset.fx,950)}}
+  if(n.choices)choose(n);else say(n,instant);
+}
+function advance(){
+  clearTimeout(autoT);stopType();
+  const sc=SCENES[S.sc];
+  let n;do{n=S.queue.length?S.queue.shift():sc.nodes[S.i++]}while(n&&!ok(n));
+  if(!n){sceneEnd();return}
+  if(n.go){S.queue=[];enter(sceneIdx(n.go),true);return}
+  S.cur=n;S.wd=false;
+  if(n.set)Object.assign(S,n.set);
+  if(n.flag)Object.assign(S.fl,n.flag);
+  if(n.kill)S.al[n.kill]=0;
+  if(n.add)for(const k in n.add)S[k]=(S[k]||0)+n.add[k];
+  S.amp=Math.max(0,Math.min(5,S.amp));
+  if(n.loc){S.loc=n.loc;$('place').textContent=n.loc}
+  if(n.bg){S.bg=n.bg;stage.dataset.bg=n.bg}
+  if(n.amb){S.ambK=n.amb;setAmb(n.amb)}
+  hud();
+  if(!n.choices){S.last=n;S.log.push({who:n.who,t:n.t});if(S.log.length>80)S.log.shift()}
+  render(n);
+}
+function step(){
+  if(typing){stopType();$('text').textContent=fill(S.cur.t);return}
+  if(S.cur&&S.cur.choices)return;
+  if(S.cur&&S.cur.wait&&!S.wd){const b=$(S.cur.hl);b&&(b.classList.remove('no'),void b.offsetWidth,b.classList.add('no'));return}
+  advance();
+}
+function useAmp(){
+  if(mode!=='dlg'||ovOn()||!S)return;
+  const b=$('ampBtn');
+  if(S.amp<=0||S.inf<=46){sfx('no');b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
+    toast(S.amp<=0?'억제제가 없다':'지금은 필요 없다');return}
+  S.amp--;S.inf=Math.max(45,S.inf-15);hud();sfx('amp');
+  if(S.cur&&S.cur.wait==='amp'&&!S.wd){S.wd=true;advance()}
+}
+
+/* ───────── 저장 · 불러오기 · 내보내기 ───────── */
+const slotGet=n=>{const d=store.get(slotKey(n));return d&&d.S&&d.meta?d:null};
+function saveNow(kind){
+  if(!S)return;tick();
+  const sc=SCENES[S.sc];
+  store.set(slotKey(S.slot),{meta:{act:sc.act,loc:S.loc||sc.loc,inf:Math.round(S.inf),dec:S.dec,ms:S.ms,when:Date.now(),line:S.last?S.last.t.replace(/\n/g,' ').slice(0,38):''},S:JSON.parse(JSON.stringify(S))});
+  toast(kind==='lock'?'● 자동 저장됨 — 되돌릴 수 없음':kind==='auto'?'● 자동 저장됨':'● 기록 '+(S.slot+1)+'에 저장됨');
+  if(kind!=='auto')sfx('save');
+}
+function loadSlot(n){
+  const d=slotGet(n);if(!d)return;
+  // §12: 같은 진행의 '지나간 선택 이전' 사본은 불러올 수 없다
+  for(let k=0;k<SLOTS;k++){const e=slotGet(k);if(k!==n&&e&&e.S.run===d.S.run&&e.S.dec>d.S.dec){slotsScr(slotMode,'이미 지나간 선택 이전의 기록입니다. 되돌릴 수 없습니다.');sfx('no');return}}
+  S=JSON.parse(JSON.stringify(d.S));S.slot=n;tickAt=Date.now();
+  ovClose();enter(Math.min(S.sc,SCENES.length-1),false);
+}
+const enc=d=>'CTI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+function dec(s){
+  try{s=String(s).trim();if(!s.startsWith('CTI1.'))return null;
+    const d=JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+    return d&&d.S&&d.meta&&typeof d.S.sc==='number'&&typeof d.S.inf==='number'&&Array.isArray(d.S.queue)?d:null}catch(e){return null}
+}
+const fmtT=ms=>{const m=Math.floor(ms/60000);return(m>=60?Math.floor(m/60)+'시간 ':'')+(m%60)+'분'};
+const fmtD=t=>{const d=new Date(t),z=x=>String(x).padStart(2,'0');return`${d.getMonth()+1}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ───────── 메뉴 화면 ───────── */
+let back=null, slotMode='load', pending=null, impSlot=0;
+function ov(html){$('ov').innerHTML=html;$('ov').classList.add('on');$('ov').querySelector('.mb:not(:disabled)')?.focus()}
+function ovClose(){$('ov').classList.remove('on');$('ov').innerHTML='';back=null;tickAt=Date.now()}
+const home=()=>mode==='title'?(ovClose(),titleMenu()):pause();
+function titleMenu(){
+  const any=[...Array(SLOTS).keys()].map(slotGet).filter(Boolean);
+  $('tmenu').innerHTML=
+    (any.length?'<button class="mb pri" data-a="cont">이어하기</button>':'')+
+    `<button class="mb${any.length?'':' pri'}" data-a="new">새 게임</button>
+     <button class="mb" data-a="load"${any.length?'':' disabled'}>불러오기</button>
+     <button class="mb" data-a="settings">설정</button>`;
+}
+function pause(msg=''){
+  tick();back=ovClose;
+  ov(`<div class="box narrow"><h2>일시 정지</h2><div class="col">
+    <button class="mb pri" data-a="resume">계속하기</button>
+    <button class="mb" data-a="save">저장하기</button>
+    <button class="mb" data-a="load">불러오기</button>
+    <button class="mb" data-a="log">대사 기록</button>
+    <button class="mb" data-a="settings">설정</button>
+    <button class="mb" data-a="totitle">타이틀로</button></div>
+    <div class="msg">${msg}</div></div>`);
+}
+function slotsScr(m,msg=''){
+  slotMode=m;back=home;
+  const rows=[...Array(SLOTS).keys()].map(n=>{
+    const d=slotGet(n),cur=S&&S.slot===n;
+    const body=d?`<b>기록 ${n+1}</b><span>${esc(d.meta.act)} · ${esc(d.meta.loc)}</span><span>감염도 ${d.meta.inf}% · 선택 ${d.meta.dec}회 · ${fmtT(d.meta.ms)} · ${fmtD(d.meta.when)}${cur?' · 진행 중':''}</span><i>${esc(d.meta.line)}</i>`
+                 :`<b>기록 ${n+1}</b><span>비어 있음</span><span>&nbsp;</span>`;
+    return `<div class="slot${cur?' cur':''}"><button class="mb" data-a="slot" data-n="${n}"${!d&&m==='load'?' disabled':''}>${body}</button>${
+      d?`<button class="mb sm" data-a="exp" data-n="${n}">내보내기</button><button class="mb sm" data-a="del" data-n="${n}">삭제</button>`:''}</div>`}).join('');
+  ov(`<div class="box"><h2>${m==='new'?'새 게임 — 기록 선택':m==='save'?'저장하기':'불러오기'}</h2>
+    <p>${m==='new'?'진행 하나가 기록 하나를 씁니다. 중대한 선택은 이 기록에 즉시 덮어써져 되돌릴 수 없습니다.':m==='save'?'저장할 자리를 고르세요. 이후 자동 저장도 고른 자리에 이어집니다.':'이어갈 기록을 고르세요.'}</p>
+    ${rows}<div class="msg">${msg}</div>
+    <div class="row"><button class="mb sm" data-a="imp">가져오기</button><button class="mb sm" data-a="back">뒤로</button></div></div>`);
+}
+function settingsScr(){
+  back=home;
+  const sl=(c,l)=>`<label for="c_${c}">${l}</label><input type="range" id="c_${c}" data-c="${c}" min="0" max="100" value="${CFG[c]}"><output>${CFG[c]}</output>`;
+  const seg=(a,items,cur)=>`<div class="seg">${items.map((t,i)=>`<button class="mb sm${i===cur?' on':''}" data-a="${a}" data-v="${i}">${t}</button>`).join('')}</div>`;
+  ov(`<div class="box"><h2>설정</h2><div class="set">
+    ${sl('master','전체 음량')}${sl('amb','배경 음악')}${sl('sfx','효과음')}${sl('heart','심장음')}
+    <span>글자 속도</span>${seg('speed',['느리게','보통','빠르게','즉시'],CFG.speed)}
+    <span>자동 진행</span>${seg('auto',['끔','켬'],+CFG.auto)}
+    <span>화면 효과</span>${seg('fx',['줄임','전체'],+CFG.fx)}
+    <span>화면</span><div class="seg"><button class="mb sm" data-a="full">전체 화면 전환</button></div>
+    <span>기록</span><div class="seg"><button class="mb sm" data-a="wipe">모든 기록 삭제</button></div>
+    </div><p style="margin-top:1.2cqw">심장음은 감염도에 따라 빨라집니다. 화면 효과를 줄이면 깜빡임과 떨림이 꺼집니다.</p>
+    <div class="row"><button class="mb sm" data-a="back">뒤로</button></div></div>`);
+}
+function logScr(){
+  back=pause;
+  ov(`<div class="box"><h2>대사 기록</h2>${(S?S.log:[]).map(l=>`<div class="logl${l.who?'':' n'}">${l.who?`<b>${esc(l.who)}</b>`:''}${esc(l.t)}</div>`).join('')||'<p>기록이 없습니다.</p>'}
+    <div class="row"><button class="mb sm" data-a="back">뒤로</button></div></div>`);
+  const b=$('ov').querySelector('.box');b.scrollTop=b.scrollHeight;
+}
+function expScr(n){
+  const d=slotGet(n);if(!d)return;const m=slotMode;back=()=>slotsScr(m);
+  ov(`<div class="box"><h2>기록 ${n+1} 내보내기</h2><p>아래 코드를 복사해 두거나 파일로 저장하세요. 다른 기기에서 「가져오기」로 이어갈 수 있습니다.</p>
+    <textarea id="code" readonly>${enc(d)}</textarea><div class="msg" id="omsg"></div>
+    <div class="row"><button class="mb sm" data-a="copy">코드 복사</button><button class="mb sm" data-a="dl" data-n="${n}">파일로 저장</button><button class="mb sm" data-a="back">뒤로</button></div></div>`);
+}
+function impScr(){
+  const m=slotMode;back=()=>slotsScr(m);
+  const first=[...Array(SLOTS).keys()].find(n=>!slotGet(n));impSlot=first??0;
+  ov(`<div class="box"><h2>기록 가져오기</h2><p>내보낸 코드를 붙여 넣거나 저장한 파일을 고르세요.</p>
+    <textarea id="code" placeholder="CTI1. 로 시작하는 코드"></textarea>
+    <div class="row" style="margin-top:.6cqw"><input type="file" id="file" accept=".txt,text/plain"></div>
+    <div class="row"><span>넣을 자리</span><div class="seg" id="islots"></div></div>
+    <div class="msg" id="omsg"></div>
+    <div class="row"><button class="mb sm pri" data-a="doimp">가져오기</button><button class="mb sm" data-a="back">뒤로</button></div></div>`);
+  impSlots();
+}
+function impSlots(){$('islots').innerHTML=[...Array(SLOTS).keys()].map(n=>`<button class="mb sm${n===impSlot?' on':''}" data-a="islot" data-n="${n}">기록 ${n+1}${slotGet(n)?' (덮어씀)':''}</button>`).join('')}
+function confirmScr(text,yes,no){
+  pending=yes;back=no;
+  ov(`<div class="box narrow"><h2>확인</h2><p>${text}</p><div class="row"><button class="mb sm pri" data-a="yes">예</button><button class="mb sm" data-a="back">아니오</button></div></div>`);
+}
+const ACT={
+  cont(){const all=[...Array(SLOTS).keys()].filter(slotGet);if(!all.length)return;loadSlot(all.sort((a,b)=>slotGet(b).meta.when-slotGet(a).meta.when)[0])},
+  new(){ // 바로 시작: 빈 기록 자리를 쓰고, 다 차 있으면 가장 오래된 기록 자리를 쓴다
+    const all=[...Array(SLOTS).keys()];
+    const empty=all.find(n=>!slotGet(n));
+    newRun(empty??all.sort((a,b)=>slotGet(a).meta.when-slotGet(b).meta.when)[0])},
+  load(){slotsScr('load')},
+  settings(){settingsScr()},
+  resume(){ovClose()},
+  save(){slotsScr('save')},
+  log(){logScr()},
+  totitle(){confirmScr('타이틀로 돌아갑니다. 현재 위치는 자동 저장됩니다.',()=>{saveNow('auto');toTitle()},pause)},
+  back(){(back||ovClose)()},
+  yes(){const f=pending;pending=null;f&&f()},
+  slot(b){const n=+b.dataset.n,d=slotGet(n),m=slotMode;
+    if(m==='new'){d?confirmScr(`기록 ${n+1}을 지우고 새로 시작합니다. 되돌릴 수 없습니다.`,()=>newRun(n),()=>slotsScr(m)):newRun(n)}
+    else if(m==='save'){const go=()=>{S.slot=n;saveNow('manual');titleMenu();slotsScr('save','기록 '+(n+1)+'에 저장했습니다.')};
+      d&&d.S.run!==S.run?confirmScr(`기록 ${n+1}에 다른 진행이 있습니다. 덮어쓸까요? 되돌릴 수 없습니다.`,go,()=>slotsScr('save')):go()}
+    else if(d)loadSlot(n)},
+  exp(b){expScr(+b.dataset.n)},
+  del(b){const n=+b.dataset.n,m=slotMode;
+    if(S&&S.slot===n){slotsScr(m,'진행 중인 기록은 지울 수 없습니다.');return}
+    confirmScr(`기록 ${n+1}을 삭제합니다. 되돌릴 수 없습니다.`,()=>{store.del(slotKey(n));slotsScr(m,'삭제했습니다.');titleMenu()},()=>slotsScr(m))},
+  imp(){impScr()},
+  islot(b){impSlot=+b.dataset.n;impSlots()},
+  doimp(){
+    const d=dec($('code').value),o=$('omsg');
+    if(!d){o.textContent='읽을 수 없는 코드입니다.';sfx('no');return}
+    if(S&&S.slot===impSlot){o.textContent='진행 중인 기록 자리에는 넣을 수 없습니다.';sfx('no');return}
+    for(let n=0;n<SLOTS;n++){const e=slotGet(n);   // §12: 지나간 선택 이전으로는 못 돌아간다
+      if(e&&e.S.run===d.S.run&&e.S.dec>d.S.dec){o.textContent='이미 지나간 선택 이전의 기록입니다. 되돌릴 수 없습니다.';sfx('no');return}}
+    d.S.slot=impSlot;store.set(slotKey(impSlot),d);sfx('save');
+    const m=slotMode;slotsScr(m,'기록 '+(impSlot+1)+'에 가져왔습니다.');titleMenu()},
+  copy(){const t=$('code');t.focus();t.select();
+    const ok=()=>$('omsg').textContent='복사했습니다.',fail=()=>{try{document.execCommand('copy')?ok():($('omsg').textContent='코드를 직접 선택해 복사하세요.')}catch(e){$('omsg').textContent='코드를 직접 선택해 복사하세요.'}};
+    navigator.clipboard?navigator.clipboard.writeText(t.value).then(ok,fail):fail()},
+  dl(b){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:'text/plain'}));
+      a.download='code_the_incomplete_save'+(+b.dataset.n+1)+'.txt';document.body.appendChild(a);a.click();a.remove();$('omsg').textContent='파일 저장을 요청했습니다. 저장되지 않으면 코드를 복사하세요.'}
+    catch(e){$('omsg').textContent='파일로 저장할 수 없습니다. 코드를 복사하세요.'}},
+  speed(b){CFG.speed=+b.dataset.v;saveCfg();settingsScr()},
+  auto(b){CFG.auto=!!+b.dataset.v;saveCfg();settingsScr()},
+  fx(b){CFG.fx=!!+b.dataset.v;saveCfg();settingsScr()},
+  full(){try{document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen().catch(()=>{})}catch(e){}},
+  wipe(){confirmScr(S?'진행 중인 기록을 뺀 모든 기록을 삭제합니다.':'모든 기록을 삭제합니다. 되돌릴 수 없습니다.',()=>{
+    for(let n=0;n<SLOTS;n++)if(!(S&&S.slot===n))store.del(slotKey(n));settingsScr();titleMenu()},settingsScr)}
+};
+
+/* ───────── 입력 ───────── */
+function onAct(e){
+  e.stopPropagation();audioInit();
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+  sfx('ui');ACT[b.dataset.a]?.(b);
+}
+$('ov').addEventListener('click',onAct);
+$('title').addEventListener('click',onAct);
+$('ov').addEventListener('input',e=>{
+  const c=e.target.dataset.c;
+  if(c){CFG[c]=+e.target.value;e.target.nextElementSibling.textContent=CFG[c];store.set('cti.settings',CFG);applyVol()}
+});
+$('ov').addEventListener('change',e=>{
+  if(e.target.id==='file'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{$('code').value=String(r.result).trim()};r.readAsText(e.target.files[0])}
+});
+$('mbtn').onclick=e=>{e.stopPropagation();audioInit();sfx('ui');ovOn()?ovClose():pause()};
+$('ampBtn').onclick=e=>{e.stopPropagation();useAmp()};
+$('skip').onclick=e=>{e.stopPropagation();sfx('ui');sceneEnd()};
+stage.onclick=()=>{
+  audioInit();if(ovOn())return;
+  if(mode==='dlg')step();else if(mode==='cine')cineNext();
+};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('textarea,input'))return;
+  if(e.key==='Escape'){if(ovOn())(back||ovClose)();else if(mode!=='title')pause();return}
+  if(ovOn()||mode==='title')return;
+  if(e.key===' '||e.key==='Enter'){if(e.target.closest('button'))return;e.preventDefault();audioInit();mode==='dlg'?step():cineNext()}
+  else if(e.key.toLowerCase()==='q'||e.key==='ㅂ')useAmp();
+  else if(/^[1-4]$/.test(e.key)&&$('choices').classList.contains('on'))$('choices').children[+e.key-1]?.click();
+});
+
+/* 초상화 시트를 타이틀 화면에서 미리 받아 둔다 → 1장에서 처음 뜰 때 지연 없음 */
+(()=>{try{const im=new Image();im.src='assets/kain_sheet.webp';window.__sheet=im;im.decode?.().catch(()=>{});window.__bgs=['assets/op_world.png','assets/op_news.png','assets/op_check.png','assets/op_radio.png','assets/op_b4.png','assets/op_surgery.png','assets/op_log.png','assets/op_cell_idle.png','assets/op_cell_splat.png','assets/op_cell_crack.png','assets/op_gate.png','assets/bg_lab.png','assets/bg_forest.png'].map(s=>{const b=new Image();b.src=s;return b})}catch(e){}})();
+/* 타이틀: 바람에 날리는 재 (480×270 도트 캔버스) */
+(()=>{const cv=$('ash');if(!cv)return;const g=cv.getContext('2d'),W=480,H=270;
+  const P=[...Array(70)].map(()=>({x:Math.random()*W,y:Math.random()*H,vx:-(.15+Math.random()*.5),vy:.08+Math.random()*.3,s:Math.random()<.2?2:1,ph:Math.random()*6.3,hot:Math.random()<.22}));
+  (function tick(t){requestAnimationFrame(tick);if(stage.dataset.mode!=='title'||stage.classList.contains('lowfx'))return;
+    g.clearRect(0,0,W,H);
+    for(const p of P){p.x+=p.vx+Math.sin(t/900+p.ph)*.15;p.y+=p.vy;if(p.x<-3||p.y>H+3){p.x=W*Math.random()+60;p.y=-3;if(Math.random()<.5){p.x=W+3;p.y=Math.random()*H}}
+      g.fillStyle=p.hot?`rgba(255,${90+Math.sin(t/300+p.ph)*40|0},50,.8)`:'rgba(170,160,155,.5)';g.fillRect(p.x|0,p.y|0,p.s,p.s)}
+  })(0)})();
+applyCfg();titleMenu();
+</script>
+
+</body></html>
